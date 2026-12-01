@@ -45,6 +45,10 @@ walkthrough.md
 .gemini/
 .agent/
 .claude/
+__pycache__/
+*.pyc
+*.pyo
+load-report*.json
 *.log
 .DS_Store
 Thumbs.db

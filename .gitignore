@@ -36,8 +36,14 @@ build/
 .env
 .env.*
 !.env.example
-!.env.homeserver.example
 uploads/
+
+### Ignored for Delivery ###
+tests/
+dashboard/
+docker-compose.homeserver.yml
+HOMESERVER_DEPLOY.md
+frontend/Dockerfile
 
 ### Temporary, Scratch & AI Artifacts ###
 scratch/

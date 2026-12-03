@@ -20,7 +20,6 @@ Projeto desenvolvido para a **Atividade A3** do Centro Universitário UNA nas Un
 | **Protótipo Interativo (Figma)** | [Abrir protótipo no Figma](https://www.figma.com/design/bcKV1pdAfx9vE6cjfu8Fr7/Agendamento-de-quadra--Community-?node-id=2-2&p=f) |
 | **Banco em Arquivo (SQLite / Dump SQL)** | [database/quadra_aberta.sqlite](database/quadra_aberta.sqlite) · [database/quadra_aberta_dump.sql](database/quadra_aberta_dump.sql) |
 | **Migrations Versionadas (Flyway)** | [src/main/resources/db/migration](src/main/resources/db/migration) (`V1` a `V7`) |
-| **Testes de Concorrência e Carga** | `ConcurrencyStabilityIntegrationTest` · [tests/load/README.md](tests/load/README.md) |
 
 > **Nota sobre Free Tier (Render):** o back-end entra em suspensão após ~15 minutos de inatividade; a primeira requisição após pausa leva cerca de 30–40 segundos para despertar o container.
 
@@ -76,7 +75,7 @@ O sistema adota arquitetura **cliente-servidor desacoplada** com API RESTful **s
 
 ---
 
-## Como Executar Localmente e Rodar Testes
+## Como Executar Localmente
 
 ### 1. Banco PostgreSQL + Back-end + Front-end
 ```bash
@@ -92,21 +91,7 @@ npm install
 npm run dev
 ```
 
-### 2. Testes Automatizados e Carga
-```bash
-# Suíte JUnit/Spring Boot (19 testes incluindo concorrência com H2 em perfil test)
-.\mvnw.cmd test
-
-# Lint e build de produção do Front-end
-cd frontend
-npm run lint
-npm run build
-
-# Teste de carga progressiva contra a API (ex.: local ou produção)
-python tests/load/load_test.py --url http://localhost:8080 --stages 10,25,50 --duration 15
-```
-
-*(Guias de deploy adicionais: [DEPLOY.md](DEPLOY.md) e [HOMESERVER_DEPLOY.md](HOMESERVER_DEPLOY.md).)*
+*(Guia de deploy adicional: [DEPLOY.md](DEPLOY.md).)*
 
 ---
 

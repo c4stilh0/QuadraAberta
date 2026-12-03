@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuadraAberta — Defesa Técnica | Sistemas Distribuídos e Mobile (UNA)</title>
+  <meta name="description"
+    content="Apresentação técnica da arquitetura distribuída em nuvem do sistema QuadraAberta — Centro Universitário UNA (Prof. Jardel Garcia — 02/12/2026)." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310b981'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/></svg>" />
+
+  <!-- Tipografia Oficial QuadraAberta -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="viewport" class="viewport">
+    <!-- Ambient Background Glows -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="glow glow-emerald"></div>
+      <div class="glow glow-sky"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- 16:9 Scaled Stage (1600 x 900) -->
+    <main id="deck-stage" class="deck-stage" aria-live="polite">
+
+      <!-- ===================================================================
+           SLIDE 1 — CAPA
+      =================================================================== -->
+      <section class="slide active" data-slide="1" aria-label="Slide 1: Capa">
+        <div class="cover-layout">
+          <div class="cover-top">
+            <div class="academic-pill">
+              <i data-lucide="graduation-cap" class="icon-sm text-emerald"></i>
+              <span>Centro Universitário UNA &bull; Sistemas Distribuídos e Mobile (Prof. Jardel Garcia) &bull; Fase 3
+                (02/12/2026)</span>
+            </div>
+
+            <div class="brand-hero">
+              <div class="brand-mark">
+                <div class="brand-logo-box">
+                  <i data-lucide="radar" class="icon-lg text-emerald"></i>
+                </div>
+                <span class="brand-badge-live"><span class="pulse-dot"></span> EM PRODUÇÃO NA NUVEM</span>
+              </div>
+
+              <h1 class="cover-title">
+                QuadraAberta — <span class="gradient-emerald-sky">Arquitetura Distribuída</span>
+              </h1>
+
+              <p class="cover-subtitle">
+                API RESTful Stateless em Spring Boot, Cliente SPA Assíncrono em React e Persistência Relacional com
+                Controle de Concorrência
+              </p>
+            </div>
+
+            <div class="cover-stack-strip">
+              <div class="stack-chip">
+                <i data-lucide="globe" class="icon-xs text-sky"></i>
+                <span>SPA React 19 + Vite 8 <code>Vercel</code></span>
+              </div>
+              <div class="stack-chip">
+                <i data-lucide="server" class="icon-xs text-emerald"></i>
+                <span>Spring Boot 4.1.1 + Java 17 <code>Render Docker</code></span>
+              </div>
+              <div class="stack-chip">
+                <i data-lucide="database" class="icon-xs text-amber"></i>
+                <span>PostgreSQL 16 + btree_gist <code>Neon sa-east-1</code></span>
+              </div>
+              <div class="stack-chip">
+                <i data-lucide="shield-check" class="icon-xs text-emerald"></i>
+                <span>JWT HMAC-SHA256 + <code>RFC 7807 ProblemDetail</code></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-team-section">
+            <div class="section-eyebrow">
+              <i data-lucide="users" class="icon-xs text-emerald"></i>
+              <span>EQUIPE &bull; APRESENTAÇÃO FINAL A3</span>
+            </div>
+
+            <div class="team-grid">
+              <div class="glass-card member-card">
+                <div class="member-avatar">AA</div>
+                <div class="member-info">
+                  <strong>Alvaro Araújo Pereira Silva</strong>
+                  <span class="mono-tag">RA 92311446</span>
+                </div>
+              </div>
+              <div class="glass-card member-card">
+                <div class="member-avatar">AB</div>
+                <div class="member-info">
+                  <strong>Anna Beatriz Macedo da Costa</strong>
+                  <span class="mono-tag">RA 92311072</span>
+                </div>
+              </div>
+              <div class="glass-card member-card">
+                <div class="member-avatar">BC</div>
+                <div class="member-info">
+                  <strong>Bruno Canabrava Lima</strong>
+                  <span class="mono-tag">RA 92311031</span>
+                </div>
+              </div>
+              <div class="glass-card member-card">
+                <div class="member-avatar">PH</div>
+                <div class="member-info">
+                  <strong>Pedro Henrique Santos Lima</strong>
+                  <span class="mono-tag">RA 92520438</span>
+                </div>
+              </div>
+              <div class="glass-card member-card">
+                <div class="member-avatar">VC</div>
+                <div class="member-info">
+                  <strong>Vinícius Castilho de Souza e Silva</strong>
+                  <span class="mono-tag">RA 92310728</span>
+                </div>
+              </div>
+              <div class="glass-card member-card">
+                <div class="member-avatar">WG</div>
+                <div class="member-info">
+                  <strong>Wdson Gonçalves de Sousa</strong>
+                  <span class="mono-tag">RA 92311017</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2 — PROBLEMA REAL & VISÃO DISTRIBUÍDA
+      =================================================================== -->
+      <section class="slide" data-slide="2" aria-label="Slide 2: Problema Real e Visão Distribuída">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">02 &bull; CONTEXTO &amp; MOTIVAÇÃO ARQUITETURAL</span>
+            <span class="ods-pills">
+              <span class="mini-badge badge-emerald">ODS 3 &bull; Saúde</span>
+              <span class="mini-badge badge-sky">ODS 10 &bull; Inclusão</span>
+              <span class="mini-badge badge-amber">ODS 11 &bull; Cidades Sustentáveis</span>
+            </span>
+          </div>
+          <h2 class="slide-title">Do Problema Real à Solução Desacoplada</h2>
+          <p class="slide-lead">Gestão comunitária de 15 espaços esportivos públicos em Sete Lagoas – MG como um
+            problema clássico de concorrência em sistemas distribuídos.</p>
+        </header>
+
+        <div class="two-col-bridge">
+          <!-- Coluna Esquerda: Dor Real -->
+          <div class="glass-card panel-col border-amber-subtle">
+            <div class="panel-header">
+              <div class="icon-badge bg-amber-soft">
+                <i data-lucide="alert-triangle" class="icon-md text-amber"></i>
+              </div>
+              <div>
+                <span class="panel-kicker text-amber">CENÁRIO URBANO &bull; SETE LAGOAS – MG</span>
+                <h3 class="panel-title">A Dor Real nas Quadras Públicas</h3>
+              </div>
+            </div>
+
+            <div class="feature-stack">
+              <div class="feature-item">
+                <i data-lucide="calendar-x-2" class="icon-sm text-amber shrink-0"></i>
+                <div>
+                  <strong>Conflitos de Horário &amp; Monopólio Informal</strong>
+                  <p>Ausência de agenda pública gera disputas presenciais, sobreposição de grupos e uso desigual dos
+                    horários nobres.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="users-round" class="icon-sm text-amber shrink-0"></i>
+                <div>
+                  <strong>Falta de Organização de Partidas Abertas</strong>
+                  <p>Dificuldade para encontrar jogadores disponíveis na região e escolher uma quadra justa sem expor
+                    endereços residenciais.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="heart-handshake" class="icon-sm text-amber shrink-0"></i>
+                <div>
+                  <strong>Baixa Visibilidade de Projetos Sociais</strong>
+                  <p>Aulas gratuitas conduzidas por instrutores voluntários careciam de divulgação georreferenciada para
+                    moradores.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="wrench" class="icon-sm text-amber shrink-0"></i>
+                <div>
+                  <strong>Reporte Desestruturado de Manutenção</strong>
+                  <p>Problemas de iluminação, piso, alambrado e traves sem canal unificado de zeladoria com evidência
+                    fotográfica.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conector Central -->
+          <div class="bridge-connector" aria-hidden="true">
+            <div class="bridge-circle">
+              <i data-lucide="arrow-right" class="icon-md text-emerald"></i>
+            </div>
+            <span class="bridge-caption">EXIGE</span>
+          </div>
+
+          <!-- Coluna Direita: Por que Distribuído -->
+          <div class="glass-card panel-col border-emerald-subtle">
+            <div class="panel-header">
+              <div class="icon-badge bg-emerald-soft">
+                <i data-lucide="network" class="icon-md text-emerald"></i>
+              </div>
+              <div>
+                <span class="panel-kicker text-emerald">ENGENHARIA DE SISTEMAS DISTRIBUÍDOS</span>
+                <h3 class="panel-title">Por Que Arquitetura Distribuída?</h3>
+              </div>
+            </div>
+
+            <div class="feature-stack">
+              <div class="feature-item">
+                <i data-lucide="smartphone" class="icon-sm text-emerald shrink-0"></i>
+                <div>
+                  <strong>Acesso Simultâneo a um Recurso Finito</strong>
+                  <p>Múltiplos clientes web/mobile disputam em paralelo o mesmo par finito
+                    <code>(quadra_id, janela_temporal)</code>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="cpu" class="icon-sm text-sky shrink-0"></i>
+                <div>
+                  <strong>API RESTful Stateless &amp; Desacoplada</strong>
+                  <p>Sem estado de sessão no servidor (<code>STATELESS</code>): qualquer instância processa requisições
+                    autenticadas via JWT.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="lock" class="icon-sm text-emerald shrink-0"></i>
+                <div>
+                  <strong>Controle Transacional Centralizado (ACID)</strong>
+                  <p>Serialização de escrita com Lock Pessimista e restrição temporal GiST no SGBD para impedir
+                    <em>double booking</em>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <i data-lucide="shield" class="icon-sm text-sky shrink-0"></i>
+                <div>
+                  <strong>Autorização por Perfil (RBAC) &amp; Estado Único</strong>
+                  <p>Governança entre <code>COMUNIDADE</code>, <code>VOLUNTARIO</code> e <code>GESTOR</code> com
+                    atualização imediata de reservas, salas e chamados.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3 — ARQUITETURA EM NUVEM (DIAGRAMA SVG/VISUAL)
+      =================================================================== -->
+      <section class="slide" data-slide="3" aria-label="Slide 3: Arquitetura em Nuvem">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">03 &bull; TOPOLOGIA EM PRODUÇÃO (CLOUD)</span>
+            <span class="mini-badge badge-emerald">3 NÓS DISTRIBUÍDOS INDEPENDENTES</span>
+          </div>
+          <h2 class="slide-title">Arquitetura Cliente-Servidor Implantada</h2>
+          <p class="slide-lead">Implantação distribuída em três provedores especializados (Vercel, Render e Neon)
+            comunicando-se exclusivamente por protocolos seguros.</p>
+        </header>
+
+        <div class="cloud-topology">
+          <!-- Nó 1: Front-end SPA -->
+          <article class="glass-card arch-node node-sky">
+            <div class="node-top-bar">
+              <span class="provider-tag tag-sky"><i data-lucide="monitor-smartphone" class="icon-xs"></i> VERCEL EDGE
+                CDN</span>
+              <span class="status-online">HTTPS</span>
+            </div>
+            <h3 class="node-title">1. Front-end SPA</h3>
+            <a href="https://quadra-aberta-ashen.vercel.app" target="_blank" rel="noopener noreferrer" class="node-url">
+              quadra-aberta-ashen.vercel.app <i data-lucide="external-link" class="icon-2xs"></i>
+            </a>
+
+            <div class="tech-pills">
+              <span>React 19</span>
+              <span>Vite 8</span>
+              <span>Tailwind CSS</span>
+              <span>Leaflet</span>
+            </div>
+
+            <ul class="node-list">
+              <li><i data-lucide="check" class="icon-xs text-sky"></i> Camada pura de apresentação SPA responsiva</li>
+              <li><i data-lucide="check" class="icon-xs text-sky"></i> Cliente HTTP assíncrono centralizado
+                (<code>client.js</code>)</li>
+              <li><i data-lucide="check" class="icon-xs text-sky"></i> Mapa georreferenciado OSM + gestão local do JWT
+              </li>
+            </ul>
+          </article>
+
+          <!-- Seta 1: SPA <-> API -->
+          <div class="arch-arrow" aria-label="Conexão HTTPS JSON e JWT">
+            <div class="protocol-box border-sky-subtle">
+              <span class="proto-main text-sky">HTTPS / JSON</span>
+              <code class="proto-code">Authorization: Bearer &lt;JWT&gt;</code>
+            </div>
+            <svg class="arrow-svg" viewBox="0 0 180 48" fill="none">
+              <defs>
+                <linearGradient id="gradSkyEm" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <line x1="12" y1="18" x2="164" y2="18" stroke="url(#gradSkyEm)" stroke-width="2.5"
+                stroke-dasharray="6 4" />
+              <polygon points="168,18 158,13 158,23" fill="#10b981" />
+              <line x1="168" y1="32" x2="16" y2="32" stroke="rgba(148,163,184,0.55)" stroke-width="2" />
+              <polygon points="12,32 22,27 22,37" fill="#94a3b8" />
+            </svg>
+            <div class="protocol-sub">
+              <span>CORS configurado (<code>*.vercel.app</code>)</span>
+              <span><code>200/201 JSON</code> &bull; <code>ProblemDetail</code></span>
+            </div>
+          </div>
+
+          <!-- Nó 2: Back-end API -->
+          <article class="glass-card arch-node node-emerald featured-node">
+            <div class="node-top-bar">
+              <span class="provider-tag tag-emerald"><i data-lucide="box" class="icon-xs"></i> RENDER &bull;
+                DOCKER</span>
+              <span class="status-online">STATELESS</span>
+            </div>
+            <h3 class="node-title">2. Back-end API REST</h3>
+            <a href="https://quadraaberta.onrender.com" target="_blank" rel="noopener noreferrer" class="node-url">
+              quadraaberta.onrender.com <i data-lucide="external-link" class="icon-2xs"></i>
+            </a>
+
+            <div class="tech-pills">
+              <span>Java 17</span>
+              <span>Temurin JRE Alpine</span>
+              <span>Spring Boot 4.1.1</span>
+              <span>Spring Security</span>
+            </div>
+
+            <div class="jvm-box">
+              <code>-Xms128m -Xmx384m -XX:+UseG1GC</code>
+            </div>
+
+            <ul class="node-list">
+              <li><i data-lucide="check" class="icon-xs text-emerald"></i> Multi-stage Docker com usuário não-root
+                (<code>quadra</code>)</li>
+              <li><i data-lucide="check" class="icon-xs text-emerald"></i> Regras de negócio, Centróide/Haversine e RBAC
+              </li>
+              <li><i data-lucide="check" class="icon-xs text-emerald"></i> Documentação ativa OpenAPI 3 / Swagger UI
+              </li>
+            </ul>
+          </article>
+
+          <!-- Seta 2: API <-> DB -->
+          <div class="arch-arrow" aria-label="Conexão JDBC sobre TLS">
+            <div class="protocol-box border-amber-subtle">
+              <span class="proto-main text-amber">JDBC sobre TLS</span>
+              <code class="proto-code">?sslmode=require</code>
+            </div>
+            <svg class="arrow-svg" viewBox="0 0 180 48" fill="none">
+              <defs>
+                <linearGradient id="gradEmAmb" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <line x1="12" y1="18" x2="164" y2="18" stroke="url(#gradEmAmb)" stroke-width="2.5"
+                stroke-dasharray="6 4" />
+              <polygon points="168,18 158,13 158,23" fill="#f59e0b" />
+              <line x1="168" y1="32" x2="16" y2="32" stroke="rgba(148,163,184,0.55)" stroke-width="2" />
+              <polygon points="12,32 22,27 22,37" fill="#94a3b8" />
+            </svg>
+            <div class="protocol-sub">
+              <span>Pool HikariCP + JPA/Hibernate</span>
+              <span><code>READ_COMMITTED</code> + <code>FOR UPDATE</code></span>
+            </div>
+          </div>
+
+          <!-- Nó 3: Banco Relacional -->
+          <article class="glass-card arch-node node-amber">
+            <div class="node-top-bar">
+              <span class="provider-tag tag-amber"><i data-lucide="database" class="icon-xs"></i> NEON SERVERLESS</span>
+              <span class="status-online">sa-east-1</span>
+            </div>
+            <h3 class="node-title">3. Banco Relacional</h3>
+            <div class="node-url mono-muted">
+              PostgreSQL 16 &bull; Região São Paulo
+            </div>
+
+            <div class="tech-pills">
+              <span>PostgreSQL 16</span>
+              <span>btree_gist</span>
+              <span>Flyway V1–V7</span>
+              <span>ACID</span>
+            </div>
+
+            <ul class="node-list">
+              <li><i data-lucide="check" class="icon-xs text-amber"></i> 9 tabelas relacionais com integridade
+                referencial</li>
+              <li><i data-lucide="check" class="icon-xs text-amber"></i> Exclusão temporal GiST anti-sobreposição de
+                reserva</li>
+              <li><i data-lucide="check" class="icon-xs text-amber"></i> 15 quadras reais de Sete Lagoas sincronizadas
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <footer class="topology-footer glass-card">
+          <div class="topo-metric">
+            <i data-lucide="git-pull-request" class="icon-sm text-sky"></i>
+            <span><strong>Deploy Independente:</strong> evolução de UI e API sem acoplamento de build</span>
+          </div>
+          <div class="topo-divider"></div>
+          <div class="topo-metric">
+            <i data-lucide="lock-keyhole" class="icon-sm text-emerald"></i>
+            <span><strong>Segurança em Trânsito:</strong> HTTPS no cliente + TLS obrigatório no canal JDBC</span>
+          </div>
+          <div class="topo-divider"></div>
+          <div class="topo-metric">
+            <i data-lucide="gauge" class="icon-sm text-amber"></i>
+            <span><strong>Eficiência de Recursos:</strong> container tunado para operar estável abaixo de 512 MB
+              RAM</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4 — SEPARAÇÃO ESTRITA DE CAMADAS (25% DA NOTA)
+      =================================================================== -->
+      <section class="slide" data-slide="4" aria-label="Slide 4: Separação Estrita de Camadas">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">04 &bull; ARQUITETURA INTERNA DO BACK-END</span>
+            <span class="eval-badge"><i data-lucide="award" class="icon-xs"></i> CRITÉRIO CHAVE &bull; 25% DA
+              NOTA</span>
+          </div>
+          <h2 class="slide-title">Arquitetura Interna da API: Separação de Responsabilidades</h2>
+          <p class="slide-lead">Fluxo unidirecional em camadas com fronteiras bem definidas, contratos imutáveis e
+            isolamento total do modelo de persistência.</p>
+        </header>
+
+        <!-- Fluxo Horizontal com 5 Caixas -->
+        <div class="layer-pipeline">
+          <div class="glass-card pipe-box pipe-sky">
+            <span class="pipe-step">BORDA / CONTRATO</span>
+            <div class="pipe-icon-row">
+              <i data-lucide="file-json-2" class="icon-md text-sky"></i>
+              <strong>DTO / <code>@Valid</code></strong>
+            </div>
+            <p>23 Records imutáveis de entrada/saída com Jakarta Validation</p>
+          </div>
+
+          <div class="pipe-arrow"><i data-lucide="chevron-right" class="icon-md text-slate"></i></div>
+
+          <div class="glass-card pipe-box pipe-emerald">
+            <span class="pipe-step">CAMADA HTTP</span>
+            <div class="pipe-icon-row">
+              <i data-lucide="route" class="icon-md text-emerald"></i>
+              <strong>Controller</strong>
+            </div>
+            <p>9 Controllers REST (roteamento, status HTTP e delegação)</p>
+          </div>
+
+          <div class="pipe-arrow"><i data-lucide="chevron-right" class="icon-md text-slate"></i></div>
+
+          <div class="glass-card pipe-box pipe-amber">
+            <span class="pipe-step">NÚCLEO DE DOMÍNIO</span>
+            <div class="pipe-icon-row">
+              <i data-lucide="cog" class="icon-md text-amber"></i>
+              <strong>Service</strong>
+            </div>
+            <p>9 Services de domínio (regras, transações e algoritmos)</p>
+          </div>
+
+          <div class="pipe-arrow"><i data-lucide="chevron-right" class="icon-md text-slate"></i></div>
+
+          <div class="glass-card pipe-box pipe-sky">
+            <span class="pipe-step">ACESSO A DADOS</span>
+            <div class="pipe-icon-row">
+              <i data-lucide="layers" class="icon-md text-sky"></i>
+              <strong>Repository</strong>
+            </div>
+            <p>9 Interfaces Spring Data JPA, JPQL e Lock Pessimista</p>
+          </div>
+
+          <div class="pipe-arrow"><i data-lucide="chevron-right" class="icon-md text-slate"></i></div>
+
+          <div class="glass-card pipe-box pipe-emerald">
+            <span class="pipe-step">PERSISTÊNCIA</span>
+            <div class="pipe-icon-row">
+              <i data-lucide="database" class="icon-md text-emerald"></i>
+              <strong>Entity / PostgreSQL</strong>
+            </div>
+            <p>9 Entidades JPA mapeadas no Neon PostgreSQL 16</p>
+          </div>
+        </div>
+
+        <!-- 4 Cards de Detalhamento -->
+        <div class="four-grid-layers">
+          <div class="glass-card layer-detail">
+            <div class="layer-detail-head">
+              <span class="count-pill pill-emerald">9 Controllers</span>
+              <code>com.quadraaberta.api.controller</code>
+            </div>
+            <h4>Camada Controller (HTTP Puro)</h4>
+            <p>Trata exclusivamente verbos HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>,
+              <code>PATCH</code>, <code>DELETE</code>), aciona <code>@Valid</code> e devolve <code>ResponseEntity</code>
+              — <strong class="text-emerald">zero regras de negócio e zero acesso direto a Repository</strong>.
+            </p>
+          </div>
+
+          <div class="glass-card layer-detail">
+            <div class="layer-detail-head">
+              <span class="count-pill pill-amber">9 Services de Domínio</span>
+              <code>com.quadraaberta.api.service</code>
+            </div>
+            <h4>Camada Service (Regras &amp; Transações)</h4>
+            <p>Concentra invariantes de negócio (teto de 2h, antimonopólio), demarcação <code>@Transactional</code>,
+              cálculo de centróide geográfico e sugestão das 3 quadras mais próximas via <strong>Fórmula de
+                Haversine</strong>.</p>
+          </div>
+
+          <div class="glass-card layer-detail">
+            <div class="layer-detail-head">
+              <span class="count-pill pill-sky">9 Interfaces JPA</span>
+              <code>com.quadraaberta.api.repository</code>
+            </div>
+            <h4>Camada Repository (Persistência)</h4>
+            <p>Abstrai consultas relacionais com Spring Data JPA, queries JPQL parametrizadas
+              (<code>findSobreposicoes</code>, <code>countReservasFuturasAtivas</code>) e bloqueio pessimista com
+              <code>findByIdWithLock</code>.
+            </p>
+          </div>
+
+          <div class="glass-card layer-detail">
+            <div class="layer-detail-head">
+              <span class="count-pill pill-emerald">9 Entidades + 23 DTOs</span>
+              <code>entity / dto</code>
+            </div>
+            <h4>Desacoplamento Entity &harr; DTO</h4>
+            <p>Entidades JPA nunca são expostas na API: evita vazamento de campos sensíveis (<code>senhaHash</code>,
+              coordenadas privadas dos participantes) e elimina problemas de <code>LazyInitializationException</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-callout glass-card">
+          <i data-lucide="shield-alert" class="icon-sm text-emerald shrink-0"></i>
+          <span><strong>Garantia Arquitetural Verificada:</strong> nenhum dos 9 Controllers injeta interfaces
+            <code>*Repository</code>; toda escrita passa obrigatoriamente por validação de DTO + transação em
+            Service.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5 — MODELAGEM RELACIONAL & MIGRATIONS FLYWAY
+      =================================================================== -->
+      <section class="slide" data-slide="5" aria-label="Slide 5: Modelagem Relacional e Flyway">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">05 &bull; PERSISTÊNCIA RELACIONAL &amp; SCHEMA VERSIONADO</span>
+            <span class="mini-badge badge-amber">9 ENTIDADES JPA &bull; 7 MIGRATIONS SQL</span>
+          </div>
+          <h2 class="slide-title">Modelo de Dados Relacional e Versionamento (Flyway V1–V7)</h2>
+          <p class="slide-lead">Integridade referencial estrita com relacionamentos <code>@ManyToOne</code> /
+            <code>@OneToMany</code> e evolução determinística do banco em nuvem.
+          </p>
+        </header>
+
+        <div class="er-flyway-grid">
+          <!-- Diagrama das 9 Entidades -->
+          <div class="glass-card er-panel">
+            <div class="er-cluster">
+              <div class="cluster-header">
+                <span class="cluster-tag tag-emerald"><i data-lucide="map-pinned" class="icon-xs"></i> NÚCLEO DE ESPAÇOS
+                  PÚBLICOS (5 ENTIDADES)</span>
+                <span class="cluster-hint">Relacionamentos <code>@ManyToOne</code> / <code>FK</code></span>
+              </div>
+
+              <div class="er-core-hubs">
+                <div class="entity-box entity-hub">
+                  <div class="entity-head">
+                    <strong>Usuario</strong>
+                    <code>tb_usuario</code>
+                  </div>
+                  <span><code>id</code>, <code>email (UK)</code>, <code>cpf (UK)</code>, <code>role</code>,
+                    <code>reputacao</code></span>
+                </div>
+
+                <div class="hub-relation-badge">
+                  <span>1 : N</span>
+                  <small>Agendamentos, Aulas e Zeladoria</small>
+                </div>
+
+                <div class="entity-box entity-hub">
+                  <div class="entity-head">
+                    <strong>Quadra</strong>
+                    <code>tb_quadra</code>
+                  </div>
+                  <span><code>id</code>, <code>nome</code>, <code>bairro</code>, <code>lat/lng</code>,
+                    <code>modalidades</code>, <code>status</code></span>
+                </div>
+              </div>
+
+              <div class="er-children-3">
+                <div class="entity-box entity-leaf border-emerald-subtle">
+                  <div class="entity-head">
+                    <strong>Reserva</strong>
+                    <span class="rel-pill">N:1 Quadra &bull; N:1 Usuario</span>
+                  </div>
+                  <span><code>data_inicio</code>, <code>data_fim</code>, <code>status</code> + GiST
+                    <code>tsrange</code></span>
+                </div>
+
+                <div class="entity-box entity-leaf">
+                  <div class="entity-head">
+                    <strong>TurmaSocial</strong>
+                    <span class="rel-pill">N:1 Quadra &bull; N:1 Instrutor</span>
+                  </div>
+                  <span><code>modalidade</code>, <code>dia_semana</code>, <code>horario</code>,
+                    <code>capacidade</code></span>
+                </div>
+
+                <div class="entity-box entity-leaf">
+                  <div class="entity-head">
+                    <strong>ChamadoZeladoria</strong>
+                    <span class="rel-pill">N:1 Quadra &bull; N:1 Autor</span>
+                  </div>
+                  <span><code>categoria</code>, <code>descricao</code>, <code>foto_url</code>,
+                    <code>status</code></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cluster-divider"></div>
+
+            <div class="er-cluster">
+              <div class="cluster-header">
+                <span class="cluster-tag tag-sky"><i data-lucide="compass" class="icon-xs"></i> NÚCLEO DE MATCHMAKING
+                  &amp; SOCIAL (4 ENTIDADES)</span>
+                <span class="cluster-hint">Agregado <code>@OneToMany(cascade = ALL, orphanRemoval = true)</code></span>
+              </div>
+
+              <div class="er-match-row">
+                <div class="entity-box entity-hub-sky">
+                  <div class="entity-head">
+                    <strong>PartidaMatch</strong>
+                    <code>tb_partida_match</code>
+                  </div>
+                  <span><code>N:1 criador</code> &bull; <code>N:1 quadraEscolhida</code> &bull;
+                    <code>1:N participantes</code> &bull; <code>centroideLat/Lng</code></span>
+                </div>
+
+                <div class="er-match-leaves">
+                  <div class="entity-box entity-mini">
+                    <strong>ParticipantePartida</strong>
+                    <span><code>N:1 PartidaMatch</code> &bull; <code>N:1 Usuario</code> (<code>UK</code> dupla
+                      inscrição)</span>
+                  </div>
+                  <div class="entity-box entity-mini">
+                    <strong>MensagemPartida</strong>
+                    <span><code>N:1 PartidaMatch</code> &bull; <code>N:1 Autor</code> (chat interno da sala)</span>
+                  </div>
+                  <div class="entity-box entity-mini">
+                    <strong>AvaliacaoUsuario</strong>
+                    <span><code>N:1 Partida</code> &bull; <code>Avaliador &rarr; Avaliado</code> (reputação
+                      pós-jogo)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Flyway V1-V7 + Seed -->
+          <div class="glass-card flyway-panel">
+            <div class="panel-header-compact">
+              <i data-lucide="git-commit-horizontal" class="icon-md text-amber"></i>
+              <div>
+                <span class="panel-kicker text-amber">INFRAESTRUTURA DE DADOS</span>
+                <h3> Histórico Flyway (<code>V1</code>–<code>V7</code>)</h3>
+              </div>
+            </div>
+
+            <ol class="migration-timeline">
+              <li>
+                <span class="ver-tag">V1</span>
+                <div>
+                  <strong>Tabelas Iniciais &amp; GiST</strong>
+                  <small><code>usuario</code>, <code>quadra</code>, <code>turma</code>, <code>reserva</code>,
+                    <code>chamado</code> + <code>btree_gist</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V2</span>
+                <div>
+                  <strong>Georreferenciamento</strong>
+                  <small><code>latitude</code>, <code>longitude</code> e <code>modalidades</code> em
+                    <code>tb_quadra</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V3</span>
+                <div>
+                  <strong>Perfil Esportivo</strong>
+                  <small><code>foto_url</code> e <code>objetivo</code> em <code>tb_usuario</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V4</span>
+                <div>
+                  <strong>Matchmaking Aberto</strong>
+                  <small><code>tb_partida_match</code> e <code>tb_participante_partida</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V5</span>
+                <div>
+                  <strong>Reputação &amp; Habilidade</strong>
+                  <small><code>tb_avaliacao_usuario</code> com unicidade por partida</small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V6</span>
+                <div>
+                  <strong>Precisão de Médias</strong>
+                  <small>Ajuste de scores de reputação para <code>DOUBLE PRECISION</code></small>
+                </div>
+              </li>
+              <li>
+                <span class="ver-tag">V7</span>
+                <div>
+                  <strong>Chat da Partida</strong>
+                  <small><code>tb_mensagem_partida</code> indexada por sala e horário</small>
+                </div>
+              </li>
+            </ol>
+
+            <div class="seed-highlight">
+              <i data-lucide="sparkles" class="icon-sm text-emerald shrink-0"></i>
+              <div>
+                <strong><code>QuadraDataInitializer</code></strong>
+                <p><code>ApplicationRunner</code> sincroniza automaticamente <strong>15 quadras reais</strong> de Sete
+                  Lagoas no PostgreSQL Neon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6 — SEGURANÇA STATELESS (JWT) & RBAC
+      =================================================================== -->
+      <section class="slide" data-slide="6" aria-label="Slide 6: Segurança Stateless JWT e RBAC">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">06 &bull; SEGURANÇA DISTRIBUÍDA &amp; CONTROLE DE ACESSO</span>
+            <span class="mini-badge badge-emerald">SessionCreationPolicy.STATELESS</span>
+          </div>
+          <h2 class="slide-title">Autenticação Stateless e Controle de Acesso</h2>
+          <p class="slide-lead">Zero estado de sessão em memória do servidor: autenticação criptográfica via JWT
+            HMAC-SHA256 e autorização RBAC por endpoint.</p>
+        </header>
+
+        <!-- Pipeline de 4 Passos -->
+        <div class="jwt-steps-grid">
+          <div class="glass-card jwt-step">
+            <div class="jwt-step-num num-emerald">01</div>
+            <h4>Login &amp; Hash BCrypt</h4>
+            <code>POST /api/auth/login</code>
+            <p><code>AuthenticationManager</code> confere senha com <strong>BCrypt</strong>; <code>TokenService</code>
+              assina JWT <strong>HMAC-SHA256</strong> com claims <code>id</code>, <code>nome</code>, <code>role</code> e
+              expiração de <strong>24h</strong>.</p>
+          </div>
+
+          <div class="glass-card jwt-step">
+            <div class="jwt-step-num num-sky">02</div>
+            <h4>Transporte Bearer</h4>
+            <code>Authorization: Bearer &lt;jwt&gt;</code>
+            <p>Cliente SPA armazena o token e o envia no cabeçalho HTTP a cada operação protegida, sem cookies de sessão
+              nem afinidade de servidor.</p>
+          </div>
+
+          <div class="glass-card jwt-step">
+            <div class="jwt-step-num num-emerald">03</div>
+            <h4>Filtro Stateless</h4>
+            <code>SecurityFilter (OncePerRequest)</code>
+            <p>Intercepta a requisição, valida assinatura/expiração, popula o <code>SecurityContextHolder</code> e
+              sinaliza <code>X-Token-Expired: true</code> se vencido.</p>
+          </div>
+
+          <div class="glass-card jwt-step">
+            <div class="jwt-step-num num-amber">04</div>
+            <h4>Autorização RBAC</h4>
+            <code>SecurityConfig FilterChain</code>
+            <p>Aplica regras granulares por verbo HTTP e perfil de usuário, retornando <code>401</code>/<code>403</code>
+              padronizados em <code>application/problem+json</code>.</p>
+          </div>
+        </div>
+
+        <!-- Parte Inferior: Matriz RBAC + Token Claims -->
+        <div class="security-bottom-grid">
+          <div class="glass-card rbac-panel">
+            <div class="panel-header-compact">
+              <i data-lucide="key-round" class="icon-sm text-emerald"></i>
+              <h3>Matriz RBAC configurada no <code>SecurityConfig.java</code></h3>
+            </div>
+
+            <div class="rbac-rows">
+              <div class="rbac-row">
+                <span class="role-badge role-public">PÚBLICAS (permitAll)</span>
+                <div class="route-tags">
+                  <code>POST /api/auth/**</code>
+                  <code>GET /api/quadras/**</code>
+                  <code>GET /api/partidas</code>
+                  <code>GET /api/turmas/**</code>
+                  <code>GET /api/chamados/**</code>
+                  <code>/swagger-ui/**</code>
+                </div>
+              </div>
+
+              <div class="rbac-row">
+                <span class="role-badge role-auth">AUTENTICADAS (COMUNIDADE+)</span>
+                <div class="route-tags">
+                  <code>POST/DELETE /api/reservas/**</code>
+                  <code>POST /api/partidas/**</code>
+                  <code>POST /api/chamados</code>
+                  <code>GET/PUT /api/usuarios/perfil</code>
+                  <code>POST /api/avaliacoes/**</code>
+                </div>
+              </div>
+
+              <div class="rbac-row">
+                <span class="role-badge role-vol">ROLE_VOLUNTARIO / GESTOR</span>
+                <div class="route-tags">
+                  <code>POST /api/turmas/**</code>
+                  <span class="route-desc">Cadastro de turmas esportivas sociais gratuitas nas quadras</span>
+                </div>
+              </div>
+
+              <div class="rbac-row">
+                <span class="role-badge role-admin">EXCLUSIVO ROLE_GESTOR</span>
+                <div class="route-tags">
+                  <code>POST/PUT/DELETE /api/quadras/**</code>
+                  <code>PATCH /api/chamados/{id}/status</code>
+                  <span class="route-desc">Governança e zeladoria municipal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card code-card">
+            <div class="code-card-header">
+              <span class="dot-group"><i></i><i></i><i></i></span>
+              <span class="code-filename">Payload JWT Assinado (HMAC-SHA256)</span>
+            </div>
+            <pre class="code-block"><code>{
+  <span class="tok-key">"iss"</span>: <span class="tok-str">"quadra-aberta-api"</span>,
+  <span class="tok-key">"sub"</span>: <span class="tok-str">"morador@quadraaberta.com"</span>,
+  <span class="tok-key">"id"</span>: <span class="tok-num">42</span>,
+  <span class="tok-key">"nome"</span>: <span class="tok-str">"Vinícius Castilho"</span>,
+  <span class="tok-key">"role"</span>: <span class="tok-str">"ROLE_COMUNIDADE"</span>,
+  <span class="tok-key">"iat"</span>: <span class="tok-num">1796212800</span>,
+  <span class="tok-key">"exp"</span>: <span class="tok-num">1796299200</span> <span class="tok-cmt">// +24 horas</span>
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 7 — VALIDAÇÃO & TRATAMENTO GLOBAL DE ERROS (PROBLEMDETAIL)
+      =================================================================== -->
+      <section class="slide" data-slide="7" aria-label="Slide 7: Validação e Tratamento Global de Erros">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">07 &bull; RESILIÊNCIA &amp; CONTRATO DE ERROS PADRONIZADO</span>
+            <span class="mini-badge badge-sky">RFC 7807 / RFC 9457 &bull; application/problem+json</span>
+          </div>
+          <h2 class="slide-title">Consistência de Dados e Respostas Padronizadas (RFC 7807)</h2>
+          <p class="slide-lead">Nenhuma stack trace ou página HTML padrão vaza para o cliente: falhas de validação,
+            domínio e segurança seguem um único envelope semântico.</p>
+        </header>
+
+        <div class="two-col-equal">
+          <!-- Esquerda: Validação + Exceções -->
+          <div class="stack-col">
+            <div class="glass-card compact-card">
+              <div class="panel-header-compact">
+                <i data-lucide="check-check" class="icon-md text-sky"></i>
+                <div>
+                  <span class="panel-kicker text-sky">BARREIRA DE ENTRADA NOS DTOS</span>
+                  <h3>Jakarta Validation (<code>@Valid</code>)</h3>
+                </div>
+              </div>
+              <p class="card-copy">Validação sintática declarativa antes de atingir a camada <code>Service</code>:</p>
+              <div class="annotation-cloud">
+                <code>@NotBlank</code>
+                <code>@NotNull</code>
+                <code>@Size(min, max)</code>
+                <code>@Min</code>
+                <code>@Max</code>
+                <code>@Email</code>
+                <code>@Future</code>
+                <code>@Pattern</code>
+              </div>
+            </div>
+
+            <div class="glass-card compact-card flex-1">
+              <div class="panel-header-compact">
+                <i data-lucide="siren" class="icon-md text-amber"></i>
+                <div>
+                  <span class="panel-kicker text-amber">EXCEÇÕES DE DOMÍNIO TIPADAS</span>
+                  <h3>Mapeamento Semântico de Status HTTP</h3>
+                </div>
+              </div>
+
+              <div class="exception-table">
+                <div class="exc-row">
+                  <code>MethodArgumentNotValidException</code>
+                  <span class="http-tag http-400">400 Bad Request</span>
+                </div>
+                <div class="exc-row">
+                  <code>ValidacaoNegocioException</code>
+                  <span class="http-tag http-400">400 Bad Request</span>
+                </div>
+                <div class="exc-row">
+                  <code>EntidadeNaoEncontradaException</code>
+                  <span class="http-tag http-404">404 Not Found</span>
+                </div>
+                <div class="exc-row">
+                  <code>ConflitoHorarioException</code>
+                  <span class="http-tag http-409">409 Conflict</span>
+                </div>
+                <div class="exc-row">
+                  <code>LimiteReservasExcedidoException</code>
+                  <span class="http-tag http-409">409 Conflict</span>
+                </div>
+                <div class="exc-row">
+                  <code>DataIntegrityViolationException</code>
+                  <span class="http-tag http-409">409 Conflict</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direita: GlobalExceptionHandler + JSON Real -->
+          <div class="glass-card problem-showcase">
+            <div class="panel-header-compact">
+              <i data-lucide="braces" class="icon-md text-emerald"></i>
+              <div>
+                <span class="panel-kicker text-emerald"><code>GlobalExceptionHandler (@RestControllerAdvice)</code> +
+                  <code>SecurityConfig</code></span>
+                <h3>Respostas Reais em <code>application/problem+json</code></h3>
+              </div>
+            </div>
+
+            <div class="json-dual-stack">
+              <div class="code-subwindow">
+                <div class="subwindow-bar">
+                  <span class="http-tag http-400">HTTP 400</span>
+                  <code>Erro de Validação por Campo (erros)</code>
+                </div>
+                <pre class="code-block code-sm"><code>{
+  <span class="tok-key">"type"</span>: <span class="tok-str">"https://quadraaberta.com.br/erros/validacao-campos"</span>,
+  <span class="tok-key">"title"</span>: <span class="tok-str">"Erro de Validação de Dados"</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-num">400</span>,
+  <span class="tok-key">"detail"</span>: <span class="tok-str">"Um ou mais campos contêm valores inválidos."</span>,
+  <span class="tok-key">"timestamp"</span>: <span class="tok-str">"2026-12-02T19:15:04.312Z"</span>,
+  <span class="tok-key">"erros"</span>: { <span class="tok-key">"email"</span>: <span class="tok-str">"Formato de e-mail inválido."</span>, <span class="tok-key">"senha"</span>: <span class="tok-str">"A senha deve ter no mínimo 6 caracteres."</span> }
+}</code></pre>
+              </div>
+
+              <div class="code-subwindow">
+                <div class="subwindow-bar">
+                  <span class="http-tag http-409">HTTP 409</span>
+                  <code>Conflito Transacional de Agendamento</code>
+                </div>
+                <pre class="code-block code-sm"><code>{
+  <span class="tok-key">"type"</span>: <span class="tok-str">"https://quadraaberta.com.br/erros/conflito-horario"</span>,
+  <span class="tok-key">"title"</span>: <span class="tok-str">"Conflito de Horário"</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-num">409</span>,
+  <span class="tok-key">"detail"</span>: <span class="tok-str">"A quadra já possui uma reserva confirmada para este horário: de 2026-12-03T19:00 até 2026-12-03T20:00."</span>,
+  <span class="tok-key">"timestamp"</span>: <span class="tok-str">"2026-12-02T19:16:22.890Z"</span>
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 8 — CLIENTE SPA ASSÍNCRONO & UX (20% DA NOTA)
+      =================================================================== -->
+      <section class="slide" data-slide="8" aria-label="Slide 8: Cliente SPA Assíncrono e Experiência do Usuário">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">08 &bull; CONSUMO ASSÍNCRONO NO FRONT-END</span>
+            <span class="eval-badge"><i data-lucide="award" class="icon-xs"></i> CRITÉRIO CHAVE &bull; 20% DA
+              NOTA</span>
+          </div>
+          <h2 class="slide-title">Integração Ponta a Ponta no Front-end React</h2>
+          <p class="slide-lead">Módulo central <code>frontend/src/api/client.js</code> encapsula <code>fetch</code>
+            assíncrono, ciclo de vida do JWT e tradução direta do <code>ProblemDetail</code> para a interface.</p>
+        </header>
+
+        <div class="spa-grid">
+          <!-- Código Real do client.js -->
+          <div class="glass-card code-card">
+            <div class="code-card-header">
+              <span class="dot-group"><i></i><i></i><i></i></span>
+              <span class="code-filename">frontend/src/api/client.js &mdash; Cliente HTTP Assíncrono</span>
+              <span class="mini-badge badge-sky">VITE_API_URL</span>
+            </div>
+            <pre class="code-block code-md"><code><span class="tok-kw">const</span> API_BASE_URL = <span class="tok-kw">import</span>.meta.env.VITE_API_URL ?? <span class="tok-str">'http://localhost:8080'</span>;
+
+<span class="tok-kw">async function</span> <span class="tok-fn">request</span>(endpoint, options = {}) {
+  <span class="tok-kw">const</span> token = <span class="tok-fn">getToken</span>();
+  <span class="tok-kw">if</span> (token) headers[<span class="tok-str">'Authorization'</span>] = <span class="tok-str">`Bearer ${token}`</span>;
+
+  <span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">`${API_BASE_URL}${endpoint}`</span>, { ...options, headers });
+
+  <span class="tok-cmt">// Detecção automática de sessão expirada (401 + header do SecurityConfig)</span>
+  <span class="tok-kw">if</span> (response.status === <span class="tok-num">401</span> &amp;&amp; !isAuthEndpoint) {
+    <span class="tok-kw">const</span> exp = response.headers.<span class="tok-fn">get</span>(<span class="tok-str">'X-Token-Expired'</span>) === <span class="tok-str">'true'</span>;
+    <span class="tok-fn">triggerAutoLogout</span>(exp ? <span class="tok-str">'Sua sessão expirou.'</span> : <span class="tok-str">'Sessão inválida.'</span>);
+  }
+
+  <span class="tok-kw">const</span> data = <span class="tok-kw">await</span> response.<span class="tok-fn">json</span>().<span class="tok-fn">catch</span>(() =&gt; <span class="tok-kw">null</span>);
+  <span class="tok-kw">if</span> (!response.ok) { <span class="tok-cmt">// Parse estruturado do RFC 7807 ProblemDetail</span>
+    <span class="tok-kw">let</span> msg = data?.detail || data?.title || <span class="tok-str">'Erro na requisição.'</span>;
+    <span class="tok-kw">if</span> (data?.erros) msg += <span class="tok-str">`: ${Object.values(data.erros).join('; ')}`</span>;
+    <span class="tok-kw">throw new</span> <span class="tok-fn">Error</span>(msg);
+  }
+  <span class="tok-kw">return</span> data;
+}</code></pre>
+          </div>
+
+          <!-- Estados Visíveis na UI + Sessão -->
+          <div class="ux-states-col">
+            <div class="glass-card ux-state-card border-sky-subtle">
+              <div class="ux-state-icon bg-sky-soft">
+                <i data-lucide="loader-circle" class="icon-md text-sky"></i>
+              </div>
+              <div>
+                <div class="ux-state-head">
+                  <strong>1. Estado de Carregamento (<code>loading</code>)</strong>
+                  <span class="mini-badge badge-sky">Feedback Imediato</span>
+                </div>
+                <p>Indicadores visuais (<code>Carregando...</code>) e desabilitação de botões em submissões assíncronas
+                  evitam cliques duplicados e informam latência de rede/cold start.</p>
+              </div>
+            </div>
+
+            <div class="glass-card ux-state-card border-emerald-subtle">
+              <div class="ux-state-icon bg-emerald-soft">
+                <i data-lucide="circle-check-big" class="icon-md text-emerald"></i>
+              </div>
+              <div>
+                <div class="ux-state-head">
+                  <strong>2. Confirmação &amp; Atualização Reativa</strong>
+                  <span class="mini-badge badge-emerald">HTTP 200 / 201</span>
+                </div>
+                <p>Mensagens visíveis de sucesso na interface com sincronização imediata do mapa Leaflet, reservas
+                  ativas, participantes da partida e chat.</p>
+              </div>
+            </div>
+
+            <div class="glass-card ux-state-card border-amber-subtle">
+              <div class="ux-state-icon bg-amber-soft">
+                <i data-lucide="octagon-alert" class="icon-md text-amber"></i>
+              </div>
+              <div>
+                <div class="ux-state-head">
+                  <strong>3. Tratamento Visual do <code>ProblemDetail</code></strong>
+                  <span class="mini-badge badge-amber">HTTP 400 / 409</span>
+                </div>
+                <p>Exibe alertas claros extraindo <code>detail</code>, <code>title</code> e <code>erros</code> por campo
+                  diretamente da API — zero falhas silenciosas ou telas quebradas.</p>
+              </div>
+            </div>
+
+            <div class="glass-card session-guard-bar">
+              <i data-lucide="timer-reset" class="icon-sm text-emerald shrink-0"></i>
+              <span><strong>Guardião JWT Proativo:</strong> <code>setupTokenWatcher()</code> monitora o claim
+                <code>exp</code> e dispara <code>CustomEvent('quadraaberta:session-expired')</code> com logout seguro
+                automático.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 9 — ROBUSTEZ, CONCORRÊNCIA & TESTES (25% DA NOTA)
+      =================================================================== -->
+      <section class="slide" data-slide="9" aria-label="Slide 9: Robustez, Concorrência e Testes">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">09 &bull; CONTROLE DE CONCORRÊNCIA &amp; VERIFICAÇÃO AUTOMATIZADA</span>
+            <span class="eval-badge"><i data-lucide="award" class="icon-xs"></i> CRITÉRIO CHAVE &bull; 25% DA
+              NOTA</span>
+          </div>
+          <h2 class="slide-title">Prevenção de Double Booking e Evidências de Testes</h2>
+          <p class="slide-lead">Defesa em profundidade em duas camadas independentes contra condições de corrida,
+            comprovada por testes multithread automatizados.</p>
+        </header>
+
+        <div class="two-col-equal">
+          <!-- Esquerda: Defesa em 2 Camadas -->
+          <div class="stack-col">
+            <div class="glass-card defense-card border-emerald-subtle">
+              <div class="defense-header">
+                <span class="layer-num bg-emerald-soft text-emerald">CAMADA 1 &bull; APLICAÇÃO</span>
+                <code>ReservaService.java</code>
+              </div>
+              <h4>Transação + Lock Pessimista + Regras</h4>
+              <ul class="compact-bullets">
+                <li><code>@Transactional(isolation = Isolation.READ_COMMITTED)</code></li>
+                <li><strong>Lock Pessimista:</strong> <code>quadraRepository.findByIdWithLock(id)</code>
+                  (<code>PESSIMISTIC_WRITE</code> / <code>SELECT ... FOR UPDATE</code>) serializa reservas concorrentes
+                  na mesma quadra.</li>
+                <li><strong>Regras Comunitárias:</strong> teto de <strong>2h consecutivas</strong> em partidas avulsas e
+                  limite antimonopólio de <strong>máx. 2 reservas futuras</strong> por morador.</li>
+              </ul>
+            </div>
+
+            <div class="glass-card defense-card border-amber-subtle flex-1">
+              <div class="defense-header">
+                <span class="layer-num bg-amber-soft text-amber">CAMADA 2 &bull; BANCO DE DADOS</span>
+                <code>PostgreSQL 16 (V1 Migration)</code>
+              </div>
+              <h4>Constraint Temporal GiST no SGBD</h4>
+              <p class="card-copy">Garantia física final mesmo sob múltiplas réplicas de containers da API:</p>
+              <pre class="code-block code-sm"><code><span class="tok-kw">ALTER TABLE</span> tb_reserva
+<span class="tok-kw">ADD CONSTRAINT</span> uk_reserva_sem_sobreposicao
+<span class="tok-kw">EXCLUDE USING</span> gist (
+  quadra_id <span class="tok-kw">WITH</span> =,
+  <span class="tok-fn">tsrange</span>(data_inicio, data_fim) <span class="tok-kw">WITH</span> &amp;&amp;
+) <span class="tok-kw">WHERE</span> (status = <span class="tok-str">'CONFIRMADA'</span>);</code></pre>
+            </div>
+          </div>
+
+          <!-- Direita: Evidências de Testes -->
+          <div class="glass-card evidence-panel">
+            <div class="panel-header-compact">
+              <i data-lucide="flask-conical" class="icon-md text-sky"></i>
+              <div>
+                <span class="panel-kicker text-sky">QUALIDADE DE ENGENHARIA VERIFICADA</span>
+                <h3>Evidências de Testes e Estabilidade</h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-box">
+                <strong class="text-emerald">19 / 19</strong>
+                <span>Testes Maven JUnit</span>
+              </div>
+              <div class="kpi-box">
+                <strong class="text-sky">0 Erros</strong>
+                <span><code>oxlint</code> + <code>vite build</code></span>
+              </div>
+              <div class="kpi-box">
+                <strong class="text-emerald">0 &times; 5xx</strong>
+                <span>Zero Falhas Internas</span>
+              </div>
+              <div class="kpi-box">
+                <strong class="text-amber">k6 + Py</strong>
+                <span>Suíte <code>tests/load/</code></span>
+              </div>
+            </div>
+
+            <!-- Visualização do ConcurrencyStabilityIntegrationTest -->
+            <div class="race-sim-box">
+              <div class="race-sim-title">
+                <code>ConcurrencyStabilityIntegrationTest</code>
+                <span class="mini-badge badge-emerald">CountDownLatch Paralelo</span>
+              </div>
+
+              <div class="race-flow">
+                <div class="race-node">
+                  <strong>12 Threads</strong>
+                  <span>Mesma quadra e mesmo horário simultâneo</span>
+                </div>
+                <i data-lucide="arrow-right" class="icon-sm text-slate"></i>
+                <div class="race-node race-lock">
+                  <strong>Lock + GiST</strong>
+                  <span>Serialização atômica</span>
+                </div>
+                <i data-lucide="arrow-right" class="icon-sm text-slate"></i>
+                <div class="race-outcomes">
+                  <div class="outcome-win">
+                    <span class="http-tag http-201">1 &times; HTTP 201</span>
+                    <small>Reserva única gravada</small>
+                  </div>
+                  <div class="outcome-block">
+                    <span class="http-tag http-409">11 &times; HTTP 409</span>
+                    <small><code>ProblemDetail</code> limpo</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="extra-tests-list">
+              <div class="extra-test-item">
+                <i data-lucide="activity" class="icon-xs text-sky"></i>
+                <span><strong>Leitura Concorrente:</strong> <strong>30 requisições simultâneas</strong> em
+                  <code>GET /api/quadras</code> com 100% HTTP <code>200</code>.</span>
+              </div>
+              <div class="extra-test-item">
+                <i data-lucide="user-check" class="icon-xs text-emerald"></i>
+                <span><strong>Autenticação Sob Carga:</strong> <strong>10 logins simultâneos</strong> (BCrypt + emissão
+                  JWT) sem degradação.</span>
+              </div>
+              <div class="extra-test-item">
+                <i data-lucide="gauge" class="icon-xs text-amber"></i>
+                <span><strong>Carga Externa:</strong> scripts prontos em <code>tests/load/load_test.py</code> e
+                  <code>tests/load/k6_load_test.js</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 10 — DEMONSTRAÇÃO AO VIVO, SWAGGER & ENCERRAMENTO
+      =================================================================== -->
+      <section class="slide" data-slide="10" aria-label="Slide 10: Demonstração Ao Vivo, Swagger e Encerramento">
+        <header class="slide-header">
+          <div class="slide-header-meta">
+            <span class="step-pill">10 &bull; DOCUMENTAÇÃO ATIVA, DEMO AO VIVO &amp; ARGUIÇÃO</span>
+            <span class="mini-badge badge-emerald">PRONTO PARA VERIFICAÇÃO DA BANCA</span>
+          </div>
+          <h2 class="slide-title">Documentação Ativa e Roteiro da Demonstração Técnica</h2>
+          <p class="slide-lead">Acesso direto aos ambientes implantados em nuvem, especificação interativa OpenAPI 3 e
+            artefatos oficiais do projeto.</p>
+        </header>
+
+        <div class="two-col-equal">
+          <!-- Esquerda: QR Code de Teste Ao Vivo + Links Clicáveis para a Banca -->
+          <div class="links-stack">
+            <div class="glass-card qr-hero-card border-emerald-subtle">
+              <button type="button" id="btn-expand-qr" class="qr-thumb-btn"
+                title="Clique para ampliar o QR Code na tela (Tecla Q)" aria-label="Ampliar QR Code">
+                <img src="qrcode-frontend.svg" alt="QR Code para acessar https://quadra-aberta-ashen.vercel.app"
+                  class="qr-thumb-img" />
+                <span class="qr-zoom-pill no-print"><i data-lucide="zoom-in" class="icon-2xs"></i> Tecla Q</span>
+              </button>
+              <div class="qr-hero-body">
+                <span class="link-kicker text-emerald"><span class="pulse-dot-inline"></span> TESTE AO VIVO NO CELULAR
+                  (VERCEL SPA)</span>
+                <a href="https://quadra-aberta-ashen.vercel.app" target="_blank" rel="noopener noreferrer"
+                  class="qr-hero-link">
+                  https://quadra-aberta-ashen.vercel.app <i data-lucide="arrow-up-right"
+                    class="icon-xs text-emerald"></i>
+                </a>
+                <p>Aponte a câmera para explorar o mapa de quadras, entrar em partidas abertas e testar o agendamento em
+                  tempo real.</p>
+              </div>
+            </div>
+
+            <a href="https://quadraaberta.onrender.com/swagger-ui.html" target="_blank" rel="noopener noreferrer"
+              class="glass-card link-card link-compact link-sky">
+              <div class="link-icon bg-sky-soft">
+                <i data-lucide="book-open-check" class="icon-md text-sky"></i>
+              </div>
+              <div class="link-body">
+                <span class="link-kicker text-sky">DOCUMENTAÇÃO ATIVA OPENAPI 3 (SWAGGER UI)</span>
+                <strong>https://quadraaberta.onrender.com/swagger-ui.html</strong>
+                <small>Catálogo interativo de endpoints, DTOs e suporte <code>bearerAuth</code></small>
+              </div>
+              <i data-lucide="arrow-up-right" class="icon-md text-sky"></i>
+            </a>
+
+            <a href="../Relatorio_Tecnico_Sistemas_Distribuidos_QuadraAberta.docx" target="_blank"
+              rel="noopener noreferrer" class="glass-card link-card link-compact link-amber">
+              <div class="link-icon bg-amber-soft">
+                <i data-lucide="file-text" class="icon-md text-amber"></i>
+              </div>
+              <div class="link-body">
+                <span class="link-kicker text-amber">RELATÓRIO TÉCNICO ABNT</span>
+                <strong>docs/Relatorio_Tecnico_Sistemas_Distribuidos_QuadraAberta.docx</strong>
+                <small>Fundamentação arquitetural completa, diagramas e resultados de carga</small>
+              </div>
+              <i data-lucide="download" class="icon-md text-amber"></i>
+            </a>
+
+            <a href="https://github.com/c4stilh0/QuadraAberta" target="_blank" rel="noopener noreferrer"
+              class="glass-card link-card link-compact">
+              <div class="link-icon bg-slate-soft">
+                <i data-lucide="folder-git-2" class="icon-md text-slate-light"></i>
+              </div>
+              <div class="link-body">
+                <span class="link-kicker text-slate-light">REPOSITÓRIO OFICIAL (CÓDIGO-FONTE)</span>
+                <strong>https://github.com/c4stilh0/QuadraAberta</strong>
+                <small>Back-end Spring Boot, Front-end React, Dockerfile, Migrations e Testes</small>
+              </div>
+              <i data-lucide="arrow-up-right" class="icon-md text-slate-light"></i>
+            </a>
+          </div>
+
+          <!-- Direita: Roteiro da Demo + Encerramento -->
+          <div class="glass-card demo-roadmap">
+            <div class="panel-header-compact">
+              <i data-lucide="play-circle" class="icon-md text-emerald"></i>
+              <div>
+                <span class="panel-kicker text-emerald">EXECUÇÃO AO VIVO</span>
+                <h3>Roteiro da Demonstração Técnica</h3>
+              </div>
+            </div>
+
+            <div class="demo-steps">
+              <div class="demo-step">
+                <span class="demo-idx">1</span>
+                <div>
+                  <strong>App na Vercel &amp; Mapa Georreferenciado</strong>
+                  <p>Exploração das 15 quadras públicas de Sete Lagoas no Leaflet, filtros por bairro/status e turmas
+                    sociais.</p>
+                </div>
+              </div>
+
+              <div class="demo-step">
+                <span class="demo-idx">2</span>
+                <div>
+                  <strong>Fluxo Autenticado: Partida &amp; Reserva</strong>
+                  <p>Login JWT, sala de matchmaking (cálculo de centróide + sugestão Haversine) e agendamento
+                    transacional.</p>
+                </div>
+              </div>
+
+              <div class="demo-step">
+                <span class="demo-idx">3</span>
+                <div>
+                  <strong>Inspeção no Swagger UI (<code>/swagger-ui.html</code>)</strong>
+                  <p>Demonstração dos contratos REST, schemas de validação e chamada autenticada com token Bearer.</p>
+                </div>
+              </div>
+
+              <div class="demo-step">
+                <span class="demo-idx">4</span>
+                <div>
+                  <strong>Prova de Resiliência (<code>400</code> / <code>409</code>)</strong>
+                  <p>Provocar conflito de horário ou erro de validação para exibir o <code>ProblemDetail</code> tratado
+                    visualmente na UI.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="closing-banner">
+              <div>
+                <strong>Obrigado pela atenção!</strong>
+                <span>Equipe QuadraAberta à disposição da banca para arguição técnica.</span>
+              </div>
+              <span class="closing-date">UNA &bull; 02/12/2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           MODAL DE PROJEÇÃO DO QR CODE (TECLA Q EM QUALQUER SLIDE)
+      =================================================================== -->
+      <div id="qr-modal" class="qr-modal no-print" aria-hidden="true" role="dialog"
+        aria-label="QR Code para testar o QuadraAberta">
+        <div class="glass-card qr-modal-card">
+          <button type="button" id="btn-close-qr" class="qr-modal-close" aria-label="Fechar QR Code">
+            <i data-lucide="x" class="icon-sm"></i>
+          </button>
+          <span class="brand-badge-live"><span class="pulse-dot"></span> EM PRODUÇÃO &bull; TESTE AO VIVO</span>
+          <h3>Escaneie para abrir o QuadraAberta</h3>
+          <p>Aponte a câmera do celular para testar o Front-end SPA na Vercel em tempo real</p>
+          <div class="qr-modal-frame">
+            <img src="qrcode-frontend.svg" alt="QR Code QuadraAberta https://quadra-aberta-ashen.vercel.app" />
+          </div>
+          <a href="https://quadra-aberta-ashen.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="qr-modal-url">
+            https://quadra-aberta-ashen.vercel.app <i data-lucide="external-link" class="icon-xs"></i>
+          </a>
+          <span class="qr-modal-hint">Pressione <code>Q</code> ou <code>Esc</code> para voltar ao slide</span>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           HUD DE NAVEGAÇÃO (OCULTO NA IMPRESSÃO PDF)
+      =================================================================== -->
+      <nav class="deck-hud no-print" aria-label="Controles da Apresentação">
+        <div class="hud-left">
+          <span class="hud-brand"><span class="hud-dot"></span> QuadraAberta</span>
+          <span class="hud-sep">|</span>
+          <span id="slide-counter" class="hud-counter">01 / 10</span>
+        </div>
+
+        <div id="slide-dots" class="hud-dots" role="tablist" aria-label="Ir para slide"></div>
+
+        <div class="hud-right">
+          <span class="hud-shortcuts"><code>&larr;</code><code>&rarr;</code> Navegar &bull; <code>Q</code> QR Code
+            &bull; <code>F</code> Tela Cheia &bull; <code>P</code> PDF</span>
+          <div class="hud-actions">
+            <button type="button" id="btn-prev" class="hud-btn" title="Slide anterior (Seta Esquerda)"
+              aria-label="Slide anterior">
+              <i data-lucide="chevron-left" class="icon-xs"></i>
+            </button>
+            <button type="button" id="btn-next" class="hud-btn" title="Próximo slide (Seta Direita)"
+              aria-label="Próximo slide">
+              <i data-lucide="chevron-right" class="icon-xs"></i>
+            </button>
+            <button type="button" id="btn-qr" class="hud-btn hud-btn-emerald" title="Exibir QR Code do App na Tela (Q)"
+              aria-label="Exibir QR Code">
+              <i data-lucide="qr-code" class="icon-xs"></i>
+            </button>
+            <button type="button" id="btn-print" class="hud-btn" title="Imprimir / Salvar PDF em Paisagem (P)"
+              aria-label="Imprimir em PDF">
+              <i data-lucide="printer" class="icon-xs"></i>
+            </button>
+            <button type="button" id="btn-fullscreen" class="hud-btn" title="Alternar Tela Cheia (F)"
+              aria-label="Alternar Tela Cheia">
+              <i data-lucide="maximize-2" class="icon-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-progress-track" aria-hidden="true">
+          <div id="progress-bar" class="hud-progress-fill"></div>
+        </div>
+      </nav>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

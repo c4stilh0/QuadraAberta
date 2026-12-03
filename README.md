@@ -16,7 +16,9 @@ Projeto desenvolvido para a **Atividade A3** do Centro Universitário UNA nas Un
 | **API RESTful (Render)** | [https://quadraaberta.onrender.com](https://quadraaberta.onrender.com) |
 | **Swagger UI / OpenAPI** | [https://quadraaberta.onrender.com/swagger-ui.html](https://quadraaberta.onrender.com/swagger-ui.html) (`/v3/api-docs`) |
 | **Relatório Técnico (Sistemas Distribuídos)** | [docs/Relatorio_Tecnico_Sistemas_Distribuidos_QuadraAberta.docx](docs/Relatorio_Tecnico_Sistemas_Distribuidos_QuadraAberta.docx) |
+| **Apresentação (Sistemas Distribuídos)** | [docs/apresentacao-sistemas-distribuidos-completa/index.html](docs/apresentacao-sistemas-distribuidos-completa/index.html) |
 | **Documentação de Produto e Usabilidade** | [docs/Documentacao_Projeto_QuadraAberta.docx](docs/Documentacao_Projeto_QuadraAberta.docx) |
+| **Apresentação (Usabilidade)** | [docs/apresentacao-usabilidade/index.html](docs/apresentacao-usabilidade/index.html) |
 | **Protótipo Interativo (Figma)** | [Abrir protótipo no Figma](https://www.figma.com/design/bcKV1pdAfx9vE6cjfu8Fr7/Agendamento-de-quadra--Community-?node-id=2-2&p=f) |
 | **Banco em Arquivo (SQLite / Dump SQL)** | [database/quadra_aberta.sqlite](database/quadra_aberta.sqlite) · [database/quadra_aberta_dump.sql](database/quadra_aberta_dump.sql) |
 | **Migrations Versionadas (Flyway)** | [src/main/resources/db/migration](src/main/resources/db/migration) (`V1` a `V7`) |

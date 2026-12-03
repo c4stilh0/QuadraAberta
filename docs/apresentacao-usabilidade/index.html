@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuadraAberta — Apresentação Final A3 | UNA</title>
+  <meta name="description" content="Apresentação Final A3 — QuadraAberta: Plataforma comunitária para acesso, agendamento, matchmaking esportivo e zeladoria de quadras públicas em Sete Lagoas – MG." />
+
+  <!-- Tipografia Oficial do QuadraAberta: Outfit (Títulos) e Inter (Corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos da Apresentação -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Barra de Progresso Superior -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Fundo Ambiental Esportivo (Quadra Tática + Brilhos Dinâmicos) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-emerald" id="glowPrimary"></div>
+    <div class="glow glow-secondary" id="glowSecondary"></div>
+    <svg class="court-lines" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect x="60" y="50" width="1480" height="800" rx="24" stroke="currentColor" stroke-width="2" />
+      <line x1="800" y1="50" x2="800" y2="850" stroke="currentColor" stroke-width="2" />
+      <circle cx="800" cy="450" r="130" stroke="currentColor" stroke-width="2" />
+      <circle cx="800" cy="450" r="6" fill="currentColor" />
+      <path d="M60 250 H290 A200 200 0 0 1 290 650 H60" stroke="currentColor" stroke-width="2" />
+      <path d="M1540 250 H1310 A200 200 0 0 0 1310 650 H1540" stroke="currentColor" stroke-width="2" />
+    </svg>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Viewport Principal 16:9 -->
+  <main class="deck-viewport" id="deckViewport">
+    <div class="deck-stage" id="deckStage">
+
+      <!-- =========================================================
+           SLIDE 1 — CAPA
+           ========================================================= -->
+      <section class="slide active" data-slide="1" data-accent="emerald" aria-label="Slide 1: Capa">
+        <div class="slide-inner cover-layout">
+          <div class="cover-top">
+            <div class="cover-hero">
+              <div class="top-tags">
+                <span class="pill pill-emerald">
+                  <i data-lucide="graduation-cap"></i>
+                  Centro Universitário UNA • Atividade A3 • Entrega Final (26/11/2026)
+                </span>
+                <span class="pill pill-outline">
+                  <i data-lucide="layout-dashboard"></i>
+                  Usabilidade, Desenvolvimento Web, Mobile e Jogos
+                </span>
+              </div>
+
+              <div class="brand-lockup">
+                <div class="brand-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="6" width="30" height="24" rx="5" stroke="currentColor" stroke-width="2.6" />
+                    <line x1="18" y1="6" x2="18" y2="30" stroke="currentColor" stroke-width="2.4" />
+                    <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="2.4" />
+                    <path d="M3 13H8.5V23H3" stroke="currentColor" stroke-width="2.2" />
+                    <path d="M33 13H27.5V23H33" stroke="currentColor" stroke-width="2.2" />
+                  </svg>
+                </div>
+                <h1 class="cover-title">Quadra<span class="text-gradient">Aberta</span></h1>
+              </div>
+
+              <p class="cover-subtitle">
+                Plataforma comunitária para acesso, agendamento, matchmaking esportivo e zeladoria de quadras públicas em <strong>Sete Lagoas – MG</strong>
+              </p>
+
+              <div class="cover-badges">
+                <span class="role-chip chip-emerald"><span class="dot"></span>Comunidade &amp; Esporte</span>
+                <span class="role-chip chip-purple"><span class="dot"></span>Voluntariado Social</span>
+                <span class="role-chip chip-amber"><span class="dot"></span>Zeladoria Pública</span>
+              </div>
+            </div>
+
+            <!-- Card Visual Resumo do Ecossistema -->
+            <aside class="glass-card cover-showcase" aria-label="Destaques da plataforma">
+              <div class="showcase-header">
+                <span class="showcase-status"><span class="pulse-dot"></span> Sete Lagoas – MG</span>
+                <span class="mono-tag">100% Gratuito</span>
+              </div>
+              <div class="showcase-metrics">
+                <div class="metric-item">
+                  <div class="metric-icon icon-emerald"><i data-lucide="map"></i></div>
+                  <div>
+                    <strong>59 Espaços</strong>
+                    <span>Catalogados no mapa interativo</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-icon icon-teal"><i data-lucide="users"></i></div>
+                  <div>
+                    <strong>Matchmaking Justo</strong>
+                    <span>Centróide geográfico + Top 3 quadras</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-icon icon-purple"><i data-lucide="heart-handshake"></i></div>
+                  <div>
+                    <strong>Turmas Sociais</strong>
+                    <span>Aulas gratuitas por voluntários</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <div class="metric-icon icon-amber"><i data-lucide="wrench"></i></div>
+                  <div>
+                    <strong>Zeladoria Ativa</strong>
+                    <span>Reporte fotográfico de manutenção</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Lista dos 6 Integrantes com RA -->
+          <div class="team-section">
+            <div class="team-label">
+              <i data-lucide="users-round"></i>
+              <span>Equipe do Projeto (Integrantes &amp; RA)</span>
+            </div>
+            <div class="team-grid">
+              <div class="glass-card member-card">
+                <span class="member-name">Alvaro Araújo Pereira Silva</span>
+                <span class="member-ra">RA 92311446</span>
+              </div>
+              <div class="glass-card member-card">
+                <span class="member-name">Anna Beatriz Macedo da Costa</span>
+                <span class="member-ra">RA 92311072</span>
+              </div>
+              <div class="glass-card member-card">
+                <span class="member-name">Bruno Canabrava Lima</span>
+                <span class="member-ra">RA 92311031</span>
+              </div>
+              <div class="glass-card member-card">
+                <span class="member-name">Pedro Henrique Santos Lima</span>
+                <span class="member-ra">RA 92520438</span>
+              </div>
+              <div class="glass-card member-card">
+                <span class="member-name">Vinícius Castilho de Souza e Silva</span>
+                <span class="member-ra">RA 92310728</span>
+              </div>
+              <div class="glass-card member-card">
+                <span class="member-name">Wdson Gonçalves de Sousa</span>
+                <span class="member-ra">RA 92311017</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2 — O PROBLEMA REAL & CONCEITO BASE
+           ========================================================= -->
+      <section class="slide" data-slide="2" data-accent="emerald" aria-label="Slide 2: O Problema Real e Conceito Base">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="compass"></i> Problema Real &amp; Conceito Base</span>
+              <h2 class="slide-title">Por que o <span class="text-gradient">QuadraAberta</span> existe?</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="map-pin"></i> Realidade observada em bairros de Sete Lagoas – MG</span>
+          </header>
+
+          <div class="two-col-balanced">
+            <!-- Bloco Esquerdo: 4 Dores -->
+            <div class="glass-card panel-card panel-danger-subtle">
+              <div class="panel-heading">
+                <div class="panel-icon icon-rose"><i data-lucide="triangle-alert"></i></div>
+                <div>
+                  <h3>4 Dores Identificadas nos Bairros Periféricos</h3>
+                  <p>Barreiras reais enfrentadas diariamente pela comunidade local</p>
+                </div>
+              </div>
+
+              <div class="pain-list">
+                <div class="pain-item">
+                  <span class="pain-num">01</span>
+                  <div class="pain-text">
+                    <strong>Desorganização na agenda pública</strong>
+                    <p>Falta de organização nos horários de uso das quadras públicas.</p>
+                  </div>
+                </div>
+                <div class="pain-item">
+                  <span class="pain-num">02</span>
+                  <div class="pain-text">
+                    <strong>Disputas presenciais recorrentes</strong>
+                    <p>Conflitos entre grupos disputando o mesmo espaço e horário.</p>
+                  </div>
+                </div>
+                <div class="pain-item">
+                  <span class="pain-num">03</span>
+                  <div class="pain-text">
+                    <strong>Isolamento entre praticantes</strong>
+                    <p>Dificuldade para encontrar outras pessoas e fechar times para jogar.</p>
+                  </div>
+                </div>
+                <div class="pain-item">
+                  <span class="pain-num">04</span>
+                  <div class="pain-text">
+                    <strong>Abandono estrutural sem voz ativa</strong>
+                    <p>Infraestrutura deteriorada (iluminação, piso, redes, tabelas) sem canal direto para reportar reparos.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco Direito: Conceito da Solução -->
+            <div class="glass-card panel-card panel-emerald-glow">
+              <div class="panel-heading">
+                <div class="panel-icon icon-emerald"><i data-lucide="sparkles"></i></div>
+                <div>
+                  <h3>Conceito da Solução</h3>
+                  <p>Centralização comunitária em uma única plataforma web responsiva</p>
+                </div>
+              </div>
+
+              <p class="concept-lead">
+                Centralizar em uma única plataforma web responsiva os <strong>5 pilares essenciais</strong> para transformar quadras públicas em polos vivos de convivência e cidadania:
+              </p>
+
+              <div class="pillars-stack">
+                <div class="pillar-row">
+                  <div class="pillar-icon icon-emerald"><i data-lucide="map-pinned"></i></div>
+                  <div>
+                    <strong>Consulta de espaços no mapa</strong>
+                    <span>Localização visual rápida das quadras, modalidades e condições de uso por bairro.</span>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <div class="pillar-icon icon-emerald"><i data-lucide="calendar-check-2"></i></div>
+                  <div>
+                    <strong>Agendamento sem sobreposição</strong>
+                    <span>Regras claras e transparentes que eliminam conflitos de horário entre grupos.</span>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <div class="pillar-icon icon-teal"><i data-lucide="swords"></i></div>
+                  <div>
+                    <strong>Formação colaborativa de partidas (matchmaking)</strong>
+                    <span>Conexão georreferenciada entre moradores para completar times com facilidade.</span>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <div class="pillar-icon icon-purple"><i data-lucide="graduation-cap"></i></div>
+                  <div>
+                    <strong>Divulgação de aulas sociais gratuitas</strong>
+                    <span>Espaço dedicado a instrutores voluntários e projetos esportivos comunitários.</span>
+                  </div>
+                </div>
+                <div class="pillar-row">
+                  <div class="pillar-icon icon-amber"><i data-lucide="hammer"></i></div>
+                  <div>
+                    <strong>Zeladoria participativa</strong>
+                    <span>Canal direto com registro fotográfico para reportar e acompanhar reparos.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3 — IMPACTO SOCIAL & ODS DA ONU
+           ========================================================= -->
+      <section class="slide" data-slide="3" data-accent="emerald" aria-label="Slide 3: Impacto Social e ODS da ONU">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="globe"></i> Agenda 2030 da ONU &amp; Retorno Comunitário</span>
+              <h2 class="slide-title">Impacto Social e Objetivos de Desenvolvimento Sustentável (ODS)</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="heart"></i> 3 ODS diretamente atendidos</span>
+          </header>
+
+          <div class="ods-grid">
+            <!-- ODS 3 -->
+            <article class="glass-card ods-card ods-emerald">
+              <div class="ods-top">
+                <span class="ods-badge badge-emerald">ODS 3</span>
+                <div class="ods-icon icon-emerald"><i data-lucide="heart-pulse"></i></div>
+              </div>
+              <h3>Saúde e Bem-Estar</h3>
+              <p class="ods-desc">
+                Incentivar a prática regular de atividades físicas e esportivas, elevando a qualidade de vida da comunidade.
+              </p>
+              <div class="ods-footer">
+                <i data-lucide="check-circle-2"></i>
+                <span>Reduz o sedentarismo facilitando encontrar jogos e aulas perto de casa.</span>
+              </div>
+            </article>
+
+            <!-- ODS 10 -->
+            <article class="glass-card ods-card ods-purple">
+              <div class="ods-top">
+                <span class="ods-badge badge-purple">ODS 10</span>
+                <div class="ods-icon icon-purple"><i data-lucide="scale"></i></div>
+              </div>
+              <h3>Redução das Desigualdades</h3>
+              <p class="ods-desc">
+                Democratizar o acesso gratuito ao esporte e ao lazer, conectando jovens em situação de vulnerabilidade a projetos voluntários.
+              </p>
+              <div class="ods-footer">
+                <i data-lucide="check-circle-2"></i>
+                <span>Elimina barreiras financeiras de quadras pagas e dá visibilidade a ações sociais.</span>
+              </div>
+            </article>
+
+            <!-- ODS 11 -->
+            <article class="glass-card ods-card ods-amber">
+              <div class="ods-top">
+                <span class="ods-badge badge-amber">ODS 11</span>
+                <div class="ods-icon icon-amber"><i data-lucide="building-2"></i></div>
+              </div>
+              <h3>Cidades e Comunidades Sustentáveis</h3>
+              <p class="ods-desc">
+                Estimular a ocupação positiva, conservação e valorização dos espaços públicos nos bairros.
+              </p>
+              <div class="ods-footer">
+                <i data-lucide="check-circle-2"></i>
+                <span>Transforma quadras ociosas em ambientes seguros, iluminados e bem cuidados.</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="glass-card impact-banner">
+            <div class="impact-banner-icon"><i data-lucide="trending-up"></i></div>
+            <p>
+              <strong>Retorno Social Direto:</strong> Tecnologia cidadã de baixo custo operacional que fortalece o senso de pertencimento comunitário, apoia o voluntariado esportivo e orienta a manutenção pública onde há maior demanda real.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4 — PÚBLICO-ALVO (4 PERFIS DE USUÁRIOS)
+           ========================================================= -->
+      <section class="slide" data-slide="4" data-accent="purple" aria-label="Slide 4: Público-Alvo">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="users"></i> Personas &amp; Ecossistema Comunitário</span>
+              <h2 class="slide-title">Quem usa o <span class="text-gradient">QuadraAberta</span>?</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="layers"></i> 4 Perfis integrados na plataforma</span>
+          </header>
+
+          <div class="personas-grid">
+            <!-- Perfil 1: Moradores -->
+            <article class="glass-card persona-card border-emerald">
+              <div class="persona-header">
+                <div class="persona-icon icon-emerald"><i data-lucide="home"></i></div>
+                <span class="role-chip chip-emerald"><span class="dot"></span>Comunidade Local</span>
+              </div>
+              <h3>Moradores da Comunidade</h3>
+              <p>
+                Jovens e adultos que buscam consultar disponibilidade e organizar jogos sem conflitos.
+              </p>
+              <div class="persona-tags">
+                <span>Consulta no Mapa</span>
+                <span>Reserva Gratuita</span>
+                <span>Convivência Pacífica</span>
+              </div>
+            </article>
+
+            <!-- Perfil 2: Praticantes -->
+            <article class="glass-card persona-card border-teal">
+              <div class="persona-header">
+                <div class="persona-icon icon-teal"><i data-lucide="trophy"></i></div>
+                <span class="role-chip chip-teal"><span class="dot"></span>Atletas Amadores</span>
+              </div>
+              <h3>Praticantes de Esportes</h3>
+              <p>
+                Pessoas querendo manter rotina ativa, completar equipes e conhecer novas modalidades.
+              </p>
+              <div class="persona-tags">
+                <span>Botão "Tô Dentro"</span>
+                <span>Chat da Partida</span>
+                <span>Reputação Pós-Jogo</span>
+              </div>
+            </article>
+
+            <!-- Perfil 3: Voluntários -->
+            <article class="glass-card persona-card border-purple">
+              <div class="persona-header">
+                <div class="persona-icon icon-purple"><i data-lucide="heart-handshake"></i></div>
+                <span class="role-chip chip-purple"><span class="dot"></span>Instrutor Voluntário</span>
+              </div>
+              <h3>Voluntários e Projetos Sociais</h3>
+              <p>
+                Instrutores, professores e atletas amadores que oferecem aulas gratuitas (futsal, boxe, funcional etc.).
+              </p>
+              <div class="persona-tags">
+                <span>Criação de Turmas</span>
+                <span>Gestão de Vagas</span>
+                <span>Impacto Jovem</span>
+              </div>
+            </article>
+
+            <!-- Perfil 4: Gestores -->
+            <article class="glass-card persona-card border-amber">
+              <div class="persona-header">
+                <div class="persona-icon icon-amber"><i data-lucide="shield-check"></i></div>
+                <span class="role-chip chip-amber"><span class="dot"></span>Gestor Público</span>
+              </div>
+              <h3>Gestores e Responsáveis Públicos</h3>
+              <p>
+                Associações de bairro, ONGs e representantes municipais que acompanham uso e demandas de manutenção.
+              </p>
+              <div class="persona-tags">
+                <span>Painel de Zeladoria</span>
+                <span>Status de Reparos</span>
+                <span>Métricas de Ocupação</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5 — ANÁLISE DE SIMILARES & DIFERENCIAL
+           ========================================================= -->
+      <section class="slide" data-slide="5" data-accent="emerald" aria-label="Slide 5: Análise de Similares">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="git-compare-arrows"></i> Benchmarking &amp; Posicionamento</span>
+              <h2 class="slide-title">Análise de Similares: Onde nos diferenciamos</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="award"></i> Comparativo Funcional Direto</span>
+          </header>
+
+          <div class="similars-layout">
+            <!-- Coluna Esquerda: Resumo dos 3 Similares -->
+            <div class="similars-cards">
+              <div class="glass-card sim-card">
+                <div class="sim-card-head">
+                  <strong>Prefeitura de Sete Lagoas</strong>
+                  <span class="sim-tag">Setor Público Local</span>
+                </div>
+                <p>Foco nos espaços públicos municipais, mas sem plataforma digital de agendamento por bairro, matchmaking ou zeladoria dedicada às quadras.</p>
+              </div>
+
+              <div class="glass-card sim-card">
+                <div class="sim-card-head">
+                  <strong>QDRA</strong>
+                  <span class="sim-tag">Comercial Privado</span>
+                </div>
+                <p>Boa gestão de agenda, mas voltado a arenas comerciais privadas.</p>
+              </div>
+
+              <div class="glass-card sim-card">
+                <div class="sim-card-head">
+                  <strong>Kourty</strong>
+                  <span class="sim-tag">Rede Esportiva</span>
+                </div>
+                <p>Forte interação entre jogadores e aulas, mas sem foco em espaços públicos nem reporte de manutenção.</p>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Tabela Comparativa -->
+            <div class="glass-card table-wrapper">
+              <table class="compare-table" aria-label="Tabela comparativa entre plataformas similares e QuadraAberta">
+                <thead>
+                  <tr>
+                    <th>Critério Analisado</th>
+                    <th>Pref. Sete Lagoas</th>
+                    <th>QDRA</th>
+                    <th>Kourty</th>
+                    <th class="col-highlight">QuadraAberta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Agendamento</td>
+                    <td><span class="cell-partial">Manual</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td>Organização de horários</td>
+                    <td><span class="cell-no">—</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td>Integração entre jogadores</td>
+                    <td><span class="cell-no">—</span></td>
+                    <td><span class="cell-partial">Parcial</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td>Divulgação de aulas e projetos</td>
+                    <td><span class="cell-partial">Parcial</span></td>
+                    <td><span class="cell-no">—</span></td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td>Comunicação de danos (Zeladoria)</td>
+                    <td><span class="cell-partial">Parcial</span></td>
+                    <td><span class="cell-no">—</span></td>
+                    <td><span class="cell-no">—</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td>Foco em espaços públicos e comunitários</td>
+                    <td><span class="cell-yes">Sim</span></td>
+                    <td><span class="cell-no">—</span></td>
+                    <td><span class="cell-no">—</span></td>
+                    <td class="col-highlight"><span class="cell-qa"><i data-lucide="check"></i> Sim</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Frase-Chave -->
+          <div class="glass-card quote-strip">
+            <i data-lucide="sparkles"></i>
+            <p>“Único a unir agendamento público, formação de partidas, voluntariado e zeladoria comunitária.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6 — REQUISITOS DE PROJETO, FUNCIONAIS E NÃO FUNCIONAIS
+           ========================================================= -->
+      <section class="slide" data-slide="6" data-accent="emerald" aria-label="Slide 6: Requisitos">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="clipboard-list"></i> Engenharia de Requisitos &amp; Qualidade</span>
+              <h2 class="slide-title">Requisitos que guiaram o desenvolvimento</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="check-check"></i> RP01–RP08 • RF01–RF10 • RNF01–RNF10</span>
+          </header>
+
+          <div class="req-three-cols">
+            <!-- Coluna 1: Requisitos de Projeto -->
+            <article class="glass-card req-col req-emerald">
+              <div class="req-col-header">
+                <div class="req-icon icon-emerald"><i data-lucide="target"></i></div>
+                <div>
+                  <span class="mono-tag tag-emerald">RP01 – RP08</span>
+                  <h3>Requisitos de Projeto</h3>
+                </div>
+              </div>
+              <ul class="req-list">
+                <li>
+                  <div class="req-codes"><span>RP01</span><span>RP02</span></div>
+                  <p>Acesso facilitado aos espaços e organização de agenda sem conflitos.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RP03</span><span>RP04</span><span>RP05</span></div>
+                  <p>Inclusão comunitária, incentivo esportivo e integração entre usuários.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RP06</span><span>RP07</span><span>RP08</span></div>
+                  <p>Conservação pública, apoio à gestão comunitária e base pronta para expansão futura.</p>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Coluna 2: Requisitos Funcionais -->
+            <article class="glass-card req-col req-teal">
+              <div class="req-col-header">
+                <div class="req-icon icon-teal"><i data-lucide="cpu"></i></div>
+                <div>
+                  <span class="mono-tag tag-teal">RF01 – RF10</span>
+                  <h3>Requisitos Funcionais</h3>
+                </div>
+              </div>
+              <ul class="req-list">
+                <li>
+                  <div class="req-codes"><span>RF01</span><span>RF02</span><span>RF03</span><span>RF04</span></div>
+                  <p>Conta e perfil de usuário, consulta de quadras no mapa, reserva de horários e histórico.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RF05</span><span>RF06</span></div>
+                  <p>Divulgação de turmas sociais gratuitas e gestão de inscrições.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RF07</span><span>RF08</span><span>RF09</span><span>RF10</span></div>
+                  <p>Zeladoria com fotos, mural/matchmaking, painel gestor e notificações/avisos.</p>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Coluna 3: Requisitos Não Funcionais -->
+            <article class="glass-card req-col req-purple">
+              <div class="req-col-header">
+                <div class="req-icon icon-purple"><i data-lucide="smartphone"></i></div>
+                <div>
+                  <span class="mono-tag tag-purple">RNF01 – RNF10</span>
+                  <h3>Requisitos Não Funcionais</h3>
+                </div>
+              </div>
+              <ul class="req-list">
+                <li>
+                  <div class="req-codes"><span>RNF01</span><span>RNF02</span></div>
+                  <p><strong>Usabilidade intuitiva</strong> e <strong>Responsividade mobile-first</strong> para acesso direto pelo celular.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RNF09</span><span>RNF08</span></div>
+                  <p><strong>Economia de dados</strong> em redes móveis e <strong>Compatibilidade multi-navegador</strong>.</p>
+                </li>
+                <li>
+                  <div class="req-codes"><span>RNF04</span><span>RNF05</span><span>RNF03/06/07/10</span></div>
+                  <p><strong>Integridade anti-conflito</strong>, <strong>Segurança</strong>, Desempenho, Disponibilidade, Escalabilidade e Manutenibilidade.</p>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 7 — DO PROTÓTIPO NO FIGMA À APLICAÇÃO FINAL
+           ========================================================= -->
+      <section class="slide" data-slide="7" data-accent="purple" aria-label="Slide 7: Do Protótipo ao Produto Funcional">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg> Evolução Iterativa do Design</span>
+              <h2 class="slide-title">Da Prototipação (2ª Etapa) ao Produto Funcional (Entrega Final)</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="rocket"></i> Salto de maturidade em UX e escopo</span>
+          </header>
+
+          <div class="evolution-grid">
+            <!-- Esquerda: Figma -->
+            <div class="glass-card evo-card evo-figma">
+              <div class="evo-badge-row">
+                <span class="role-chip chip-purple"><span class="dot"></span>2ª Etapa • Protótipo Inicial</span>
+                <span class="mono-tag">Figma</span>
+              </div>
+              <h3>Validação do Fluxo Essencial</h3>
+              <p class="evo-lead">
+                Validou a jornada base de agendamento com foco em clareza visual e baixa fricção em <strong>4 grupos de telas</strong>:
+              </p>
+
+              <div class="figma-screens">
+                <div class="screen-pill">
+                  <span class="screen-step">01</span>
+                  <div>
+                    <strong>Login e Cadastro</strong>
+                    <span>Entrada simplificada do cidadão</span>
+                  </div>
+                </div>
+                <div class="screen-pill">
+                  <span class="screen-step">02</span>
+                  <div>
+                    <strong>Tela Inicial</strong>
+                    <span>Visão rápida dos espaços disponíveis</span>
+                  </div>
+                </div>
+                <div class="screen-pill">
+                  <span class="screen-step">03</span>
+                  <div>
+                    <strong>Nova Reserva</strong>
+                    <span>Seleção guiada de data, quadra e horário</span>
+                  </div>
+                </div>
+                <div class="screen-pill">
+                  <span class="screen-step">04</span>
+                  <div>
+                    <strong>Detalhes da Reserva</strong>
+                    <span>Confirmação clara e status do agendamento</span>
+                  </div>
+                </div>
+              </div>
+
+              <a class="btn-link btn-purple" href="https://www.figma.com/design/bcKV1pdAfx9vE6cjfu8Fr7/Agendamento-de-quadra--Community-?node-id=2-2&p=f" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+                <span>Abrir Protótipo Interativo no Figma</span>
+                <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+
+            <!-- Centro: Ponte de Evolução -->
+            <div class="evo-bridge" aria-hidden="true">
+              <div class="bridge-line"></div>
+              <div class="bridge-node">
+                <i data-lucide="arrow-right"></i>
+                <span>Evolução</span>
+              </div>
+              <div class="bridge-caption">Feedback de UX + Realidade Local</div>
+              <div class="bridge-line"></div>
+            </div>
+
+            <!-- Direita: Versão Final -->
+            <div class="glass-card evo-card evo-final">
+              <div class="evo-badge-row">
+                <span class="role-chip chip-emerald"><span class="dot"></span>Entrega Final • Aplicação Web Funcional</span>
+                <span class="mono-tag tag-emerald">Em Produção</span>
+              </div>
+              <h3>Ecossistema Comunitário Completo</h3>
+              <p class="evo-lead">
+                Expansão da ideia inicial para uma plataforma viva, georreferenciada e orientada à colaboração real:
+              </p>
+
+              <div class="final-features">
+                <div class="final-feat-item">
+                  <div class="feat-icon icon-emerald"><i data-lucide="map"></i></div>
+                  <div>
+                    <strong>Mapa Interativo de Sete Lagoas</strong>
+                    <p>Tela principal unificada com <strong>59 espaços esportivos</strong> públicos catalogados.</p>
+                  </div>
+                </div>
+                <div class="final-feat-item">
+                  <div class="feat-icon icon-teal"><i data-lucide="radar"></i></div>
+                  <div>
+                    <strong>Matchmaking Inteligente</strong>
+                    <p>Cálculo automático por centróide geográfico e sugestão do <strong>Top 3 quadras</strong> mais próximas.</p>
+                  </div>
+                </div>
+                <div class="final-feat-item">
+                  <div class="feat-icon icon-amber"><i data-lucide="camera"></i></div>
+                  <div>
+                    <strong>Zeladoria Participativa</strong>
+                    <p>Upload de fotos de avarias pelos moradores e atualização transparente de status pelo gestor.</p>
+                  </div>
+                </div>
+                <div class="final-feat-item">
+                  <div class="feat-icon icon-purple"><i data-lucide="messages-square"></i></div>
+                  <div>
+                    <strong>Comunidade, Engajamento e Confiança</strong>
+                    <p><strong>Turmas Sociais</strong> gratuitas, <strong>Chat da Partida</strong> em tempo real, <strong>Perfil</strong> e <strong>Reputação Pós-Jogo</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 8 — USABILIDADE & EXPERIÊNCIA DO USUÁRIO (UX) NA PRÁTICA
+           ========================================================= -->
+      <section class="slide" data-slide="8" data-accent="emerald" aria-label="Slide 8: Decisões de Usabilidade e UX">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="mouse-pointer-click"></i> Heurísticas &amp; Design Centrado no Usuário</span>
+              <h2 class="slide-title">Decisões de Usabilidade e Design Aplicadas</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="eye"></i> Foco em clareza, rapidez e segurança</span>
+          </header>
+
+          <div class="ux-grid">
+            <!-- UX Card 1 -->
+            <article class="glass-card ux-card">
+              <div class="ux-card-top">
+                <div class="ux-icon icon-emerald"><i data-lucide="sliders-horizontal"></i></div>
+                <span class="ux-heuristic">Eficiência &amp; Menos Cliques</span>
+              </div>
+              <h3>1. Mapa como Entrada Principal + Filtros Rápidos</h3>
+              <p>
+                Redução de cliques para visualizar quadras disponíveis e partidas abertas diretamente por bairro ou modalidade esportiva, sem menus profundos.
+              </p>
+              <div class="ux-micro-demo">
+                <span class="micro-pill active">Todas (59)</span>
+                <span class="micro-pill">Futsal</span>
+                <span class="micro-pill">Basquete</span>
+                <span class="micro-pill">Vôlei</span>
+                <span class="micro-pill">Partidas Abertas</span>
+              </div>
+            </article>
+
+            <!-- UX Card 2 -->
+            <article class="glass-card ux-card">
+              <div class="ux-card-top">
+                <div class="ux-icon icon-teal"><i data-lucide="shield-half"></i></div>
+                <span class="ux-heuristic">Privacidade por Design</span>
+              </div>
+              <h3>2. Privacidade por Design (Centróide Coletivo)</h3>
+              <p>
+                No mapa público exibe-se apenas o bairro do criador e o ponto médio do grupo (<strong>Fórmula de Haversine</strong>), sem jamais expor endereços residenciais.
+              </p>
+              <div class="ux-micro-demo">
+                <span class="micro-code"><i data-lucide="lock"></i> Endereço Oculto</span>
+                <span class="micro-arrow">→</span>
+                <span class="micro-code highlight"><i data-lucide="crosshair"></i> Ponto Médio do Grupo</span>
+              </div>
+            </article>
+
+            <!-- UX Card 3 -->
+            <article class="glass-card ux-card">
+              <div class="ux-card-top">
+                <div class="ux-icon icon-purple"><i data-lucide="zap"></i></div>
+                <span class="ux-heuristic">Redução de Carga Cognitiva</span>
+              </div>
+              <h3>3. Quóruns Pré-configurados por Esporte</h3>
+              <p>
+                Criação rápida de sala com limites ideais preenchidos automaticamente, evitando erros de configuração e acelerando a publicação da partida.
+              </p>
+              <div class="ux-micro-demo">
+                <span class="micro-pill">⚽ Futsal: <strong>10–14</strong></span>
+                <span class="micro-pill">🏀 Basquete: <strong>6–10</strong></span>
+                <span class="micro-pill">🏐 Vôlei: <strong>8–12</strong></span>
+              </div>
+            </article>
+
+            <!-- UX Card 4 -->
+            <article class="glass-card ux-card">
+              <div class="ux-card-top">
+                <div class="ux-icon icon-amber"><i data-lucide="check-square"></i></div>
+                <span class="ux-heuristic">Feedback &amp; Prevenção de Erros</span>
+              </div>
+              <h3>4. Feedback Visual e Prevenção de Erros</h3>
+              <p>
+                Estados de carregamento visíveis, identificação imediata por badges de papel, contraste Dark Mode acessível e mensagens claras de validação.
+              </p>
+              <div class="ux-micro-demo">
+                <span class="role-chip chip-emerald"><span class="dot"></span>Morador</span>
+                <span class="role-chip chip-purple"><span class="dot"></span>Voluntário</span>
+                <span class="role-chip chip-amber"><span class="dot"></span>Gestor</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 9 — ROTEIRO DA DEMONSTRAÇÃO FUNCIONAL (PITCH 2–4 MIN)
+           ========================================================= -->
+      <section class="slide" data-slide="9" data-accent="amber" aria-label="Slide 9: Roteiro da Demonstração ao Vivo">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <span class="eyebrow"><i data-lucide="play-circle"></i> Pitch Prático • 2 a 4 Minutos</span>
+              <h2 class="slide-title">Demonstração ao Vivo: Fluxo Completo da Aplicação</h2>
+            </div>
+            <span class="context-pill"><i data-lucide="timer"></i> Roteiro guiado em 4 etapas</span>
+          </header>
+
+          <div class="timeline-container">
+            <div class="timeline-connector" aria-hidden="true"></div>
+
+            <div class="timeline-grid">
+              <!-- Passo 1 -->
+              <article class="glass-card step-card">
+                <div class="step-top">
+                  <span class="step-number num-emerald">01</span>
+                  <span class="step-time">~ 35s</span>
+                </div>
+                <div class="step-icon icon-emerald"><i data-lucide="map-pinned"></i></div>
+                <h3>Explorar o Mapa</h3>
+                <p>
+                  Visualizar os <strong>59 espaços esportivos</strong> de Sete Lagoas, filtrar modalidades e identificar partidas ativas nos bairros.
+                </p>
+                <div class="step-footer">Entrada visual imediata</div>
+              </article>
+
+              <!-- Passo 2 -->
+              <article class="glass-card step-card">
+                <div class="step-top">
+                  <span class="step-number num-teal">02</span>
+                  <span class="step-time">~ 60s</span>
+                </div>
+                <div class="step-icon icon-teal"><i data-lucide="users-round"></i></div>
+                <h3>Matchmaking Inteligente</h3>
+                <p>
+                  Criar partida ou clicar em <strong>“Tô Dentro”</strong> → ver o centróide recalcular ao vivo e o <strong>Top 3 de quadras</strong> sugeridas pela menor distância média.
+                </p>
+                <div class="step-footer">Diferencial georreferenciado</div>
+              </article>
+
+              <!-- Passo 3 -->
+              <article class="glass-card step-card">
+                <div class="step-top">
+                  <span class="step-number num-purple">03</span>
+                  <span class="step-time">~ 50s</span>
+                </div>
+                <div class="step-icon icon-purple"><i data-lucide="messages-square"></i></div>
+                <h3>Interação e Comunidade</h3>
+                <p>
+                  Abrir o <strong>Chat da Partida</strong> para alinhar detalhes do jogo, consultar <strong>Turmas Sociais</strong> gratuitas e realizar reserva sem conflito.
+                </p>
+                <div class="step-footer">Engajamento e inclusão</div>
+              </article>
+
+              <!-- Passo 4 -->
+              <article class="glass-card step-card">
+                <div class="step-top">
+                  <span class="step-number num-amber">04</span>
+                  <span class="step-time">~ 45s</span>
+                </div>
+                <div class="step-icon icon-amber"><i data-lucide="camera"></i></div>
+                <h3>Zeladoria Participativa</h3>
+                <p>
+                  Registrar chamado de manutenção com foto da quadra e demonstrar o acompanhamento transparente do status de reparo.
+                </p>
+                <div class="step-footer">Cuidado com o bem público</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="glass-card demo-callout">
+            <div class="demo-live-badge"><span class="pulse-dot"></span> AO VIVO AGORA</div>
+            <p>
+              <strong>Transição para o Navegador:</strong> Vamos demonstrar na prática como um morador encontra jogo, interage com a comunidade e ajuda a preservar a quadra do seu bairro em poucos cliques.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 10 — ENCERRAMENTO
+           ========================================================= -->
+      <section class="slide" data-slide="10" data-accent="emerald" aria-label="Slide 10: Encerramento">
+        <div class="slide-inner closing-layout">
+          <div class="closing-center">
+            <span class="pill pill-emerald">
+              <i data-lucide="trophy"></i>
+              Centro Universitário UNA • Usabilidade, Desenvolvimento Web, Mobile e Jogos
+            </span>
+
+            <div class="closing-brand">
+              <div class="brand-icon-box large" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="6" width="30" height="24" rx="5" stroke="currentColor" stroke-width="2.6" />
+                  <line x1="18" y1="6" x2="18" y2="30" stroke="currentColor" stroke-width="2.4" />
+                  <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="2.4" />
+                  <path d="M3 13H8.5V23H3" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M33 13H27.5V23H33" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+              </div>
+              <h2 class="closing-title">Quadra<span class="text-gradient">Aberta</span></h2>
+            </div>
+
+            <blockquote class="closing-quote">
+              “Conectando moradores, esporte gratuito e cuidado com os espaços públicos de Sete Lagoas.”
+            </blockquote>
+
+            <div class="closing-cta-box glass-card">
+              <i data-lucide="help-circle"></i>
+              <span>Obrigado! Dúvidas?</span>
+            </div>
+          </div>
+
+          <!-- Rodapé Discreto com Integrantes + Links -->
+          <footer class="glass-card closing-footer">
+            <div class="closing-members">
+              <span>Alvaro Araújo</span>
+              <span class="sep">•</span>
+              <span>Anna Beatriz Macedo</span>
+              <span class="sep">•</span>
+              <span>Bruno Canabrava</span>
+              <span class="sep">•</span>
+              <span>Pedro Henrique Santos</span>
+              <span class="sep">•</span>
+              <span>Vinícius Castilho</span>
+              <span class="sep">•</span>
+              <span>Wdson Gonçalves</span>
+            </div>
+            <div class="closing-links">
+              <a href="https://github.com/c4stilh0/QuadraAberta" target="_blank" rel="noopener noreferrer" class="footer-ext-link">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>github.com/c4stilh0/QuadraAberta</span>
+              </a>
+              <a href="https://www.figma.com/design/bcKV1pdAfx9vE6cjfu8Fr7/Agendamento-de-quadra--Community-?node-id=2-2&p=f" target="_blank" rel="noopener noreferrer" class="footer-ext-link link-purple">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+                <span>Protótipo no Figma</span>
+              </a>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Rodapé de Controles Discreto (Oculto na Impressão PDF) -->
+  <nav class="deck-hud" aria-label="Controles da apresentação">
+    <div class="hud-left">
+      <span class="hud-brand"><span class="hud-dot"></span> QuadraAberta</span>
+      <span class="hud-divider"></span>
+      <span class="slide-counter" id="slideCounter">Slide 1 / 10</span>
+    </div>
+
+    <div class="hud-dots" id="hudDots" role="tablist" aria-label="Ir para slide específico"></div>
+
+    <div class="hud-controls">
+      <span class="hud-hint" title="Use as setas do teclado, Espaço ou F para Tela Cheia">← → Espaço • F</span>
+      <button type="button" class="hud-btn" id="prevBtn" aria-label="Slide anterior" title="Slide anterior (←)">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <button type="button" class="hud-btn" id="nextBtn" aria-label="Próximo slide" title="Próximo slide (→ ou Espaço)">
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button type="button" class="hud-btn" id="fullscreenBtn" aria-label="Alternar tela cheia" title="Tela cheia (F)">
+        <i data-lucide="maximize-2" id="fullscreenIcon"></i>
+      </button>
+    </div>
+  </nav>
+</body>
+</html>
